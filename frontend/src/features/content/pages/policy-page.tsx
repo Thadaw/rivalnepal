@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { Button } from "@/shared/components/ui/button";
 import { usePageTitle } from "@/shared/hooks/usePageTitle";
+import { SIZE_CHART } from "@/features/content/lib/size-chart";
 import { BRAND } from "@/shared/lib/brand";
 import { cn } from "@/shared/lib/utils";
 
@@ -85,16 +86,7 @@ const POLICIES: Record<string, PolicyContent> = {
         ],
       },
     ],
-    table: {
-      columns: ["Size", "Chest (cm)", "Length (cm)", "Shoulder (cm)"],
-      rows: [
-        ["S", "104", "68", "48"],
-        ["M", "110", "71", "50"],
-        ["L", "116", "74", "52"],
-        ["XL", "122", "77", "54"],
-        ["XXL", "128", "80", "56"],
-      ],
-    },
+    table: SIZE_CHART,
   },
   privacy: {
     title: "Privacy policy",
@@ -194,11 +186,11 @@ export function PolicyPage() {
   if (!policy) {
     return (
       <PageContainer className="flex min-h-[64vh] flex-col items-center justify-center py-20 text-center">
-        <p className="eyebrow text-black/40">Client care</p>
+        <p className="eyebrow text-black/55">Client care</p>
         <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.4rem)] font-bold uppercase leading-[.86]">
           Page not found.
         </h1>
-        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/50">
+        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/55">
           That policy doesn't exist. Try one of the links below or head back to the store.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -224,7 +216,7 @@ export function PolicyPage() {
       <PageContainer className="border-b border-black/10 pb-10 pt-8 md:pb-14 md:pt-12">
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: policy.title }]} />
         <div className="mt-8 max-w-3xl">
-          <p className="eyebrow text-black/40">{policy.kicker}</p>
+          <p className="eyebrow text-black/55">{policy.kicker}</p>
           <h1 className="mt-4 text-[clamp(2.8rem,7vw,6rem)] font-bold uppercase leading-[.84]">{policy.title}</h1>
           <p className="mt-5 text-[13px] leading-7 text-black/55">{policy.intro}</p>
         </div>
@@ -233,7 +225,7 @@ export function PolicyPage() {
       <PageContainer className="py-10 md:py-14">
         <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow text-black/35">Policies</p>
+            <p className="eyebrow text-black/55">Policies</p>
             <nav className="mt-4 grid gap-1" aria-label="Policies">
               {navOrder.map((item) => (
                 <Link
@@ -243,7 +235,7 @@ export function PolicyPage() {
                     "flex items-center justify-between border-l-2 px-3 py-2.5 text-[10px] font-medium uppercase tracking-[.14em] transition",
                     item.slug === slug
                       ? "border-black text-black"
-                      : "border-transparent text-black/45 hover:border-black/20 hover:text-black",
+                      : "border-transparent text-black/55 hover:border-black/20 hover:text-black",
                   )}
                 >
                   {item.label}
@@ -252,7 +244,7 @@ export function PolicyPage() {
               ))}
             </nav>
             <div className="mt-8 border-t border-black/10 pt-6">
-              <p className="eyebrow text-black/35">Still need help?</p>
+              <p className="eyebrow text-black/55">Still need help?</p>
               <a
                 href={`mailto:${BRAND.email}`}
                 className="mt-3 inline-flex items-center gap-2 text-[11px] text-black/60 underline underline-offset-4 hover:text-black"
@@ -266,7 +258,7 @@ export function PolicyPage() {
             <div className="divide-y divide-black/10 border-t border-black/10">
               {policy.sections.map((section, index) => (
                 <section key={section.heading} className="grid gap-4 py-8 md:grid-cols-[48px_1fr]">
-                  <span className="text-[9px] font-semibold uppercase tracking-[.2em] text-black/30">
+                  <span className="text-[9px] font-semibold uppercase tracking-[.2em] text-black/55">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -291,7 +283,7 @@ export function PolicyPage() {
                       {policy.table.columns.map((column) => (
                         <th
                           key={column}
-                          className="px-4 py-3 text-[8px] font-semibold uppercase tracking-[.18em] text-black/40"
+                          className="px-4 py-3 text-[8px] font-semibold uppercase tracking-[.18em] text-black/55"
                         >
                           {column}
                         </th>
@@ -321,7 +313,7 @@ export function PolicyPage() {
 
             <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-black/10 pt-8 sm:flex-row sm:items-center">
               <div>
-                <p className="eyebrow text-black/35">Need a hand?</p>
+                <p className="eyebrow text-black/55">Need a hand?</p>
                 <p className="mt-2 text-[12px] text-black/55">
                   Quote your order number and we'll sort it out within two working days.
                 </p>

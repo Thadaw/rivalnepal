@@ -25,11 +25,11 @@ export function Newsletter({
           )}
         >
           <div data-reveal>
-            <p className={cn("eyebrow", dark ? "text-chalk/40" : "text-black/40")}>The inner circle</p>
+            <p className={cn("eyebrow", dark ? "text-chalk/60" : "text-black/55")}>The inner circle</p>
             <h2 className="mt-4 text-[clamp(2.4rem,5.4vw,4.6rem)] font-bold uppercase leading-[.86]">
               {BRAND.newsletter}
             </h2>
-            <p className={cn("mt-5 max-w-md text-[13px] leading-7", dark ? "text-chalk/50" : "text-black/55")}>
+            <p className={cn("mt-5 max-w-md text-[13px] leading-7", dark ? "text-chalk/60" : "text-black/55")}>
               Early access to limited drops, private fittings and the RIVAL field notes. No noise — just the
               pieces that matter.
             </p>

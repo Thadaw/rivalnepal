@@ -18,4 +18,10 @@ export const BRAND = {
   tiktok: "https://tiktok.com",
   pinterest: "https://pinterest.com",
   youtube: "https://youtube.com",
+  /** Announcement bar copy — edit here to change the storefront notice. */
+  announcements: [
+    "Delivery from Rs 100 — local rate",
+    "New drop — After Hours",
+    "Cash on delivery nationwide",
+  ],
 } as const;

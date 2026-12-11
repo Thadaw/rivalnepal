@@ -7,10 +7,12 @@ import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { Button } from "@/shared/components/ui/button";
 import { useProducts } from "@/features/catalog/hooks/use-products";
 import { CATEGORIES } from "@/features/catalog/lib/catalog";
+import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { cn } from "@/shared/lib/utils";
 
 const sorts = [
   { value: "featured", label: "Featured" },
+  { value: "new", label: "Newest" },
   { value: "low", label: "Price — low to high" },
   { value: "high", label: "Price — high to low" },
   { value: "name", label: "Name — A to Z" },
@@ -57,18 +59,18 @@ function FilterPanel({
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between border-b border-black/10 pb-4">
-        <p className="eyebrow text-black/45">Filters</p>
+        <p className="eyebrow text-black/55">Filters</p>
         <button
           type="button"
           onClick={onClear}
-          className="text-[9px] font-medium uppercase tracking-[.18em] text-black/45 underline underline-offset-4 transition hover:text-black"
+          className="text-[9px] font-medium uppercase tracking-[.18em] text-black/55 underline underline-offset-4 transition hover:text-black"
         >
           Clear all
         </button>
       </div>
 
       <section>
-        <h3 className="eyebrow text-black/40">Category</h3>
+        <h3 className="eyebrow text-black/55">Category</h3>
         <div className="mt-4 grid gap-1">
           {["All", ...CATEGORIES.map((category) => category.name)].map((category) => {
             const active = activeCategory === category;
@@ -94,7 +96,7 @@ function FilterPanel({
                   </span>
                   {category === "All" ? "All pieces" : CATEGORIES.find((item) => item.name === category)?.title}
                 </span>
-                <span className="text-[10px] text-black/35">{countFor(category)}</span>
+                <span className="text-[10px] text-black/55">{countFor(category)}</span>
               </button>
             );
           })}
@@ -102,7 +104,7 @@ function FilterPanel({
       </section>
 
       <section className="border-t border-black/10 pt-7">
-        <h3 className="eyebrow text-black/40">Size</h3>
+        <h3 className="eyebrow text-black/55">Size</h3>
         <div className="mt-4 flex flex-wrap gap-2">
           {sizes.map((size) => {
             const active = activeSizes.includes(size);
@@ -127,7 +129,7 @@ function FilterPanel({
       </section>
 
       <section className="border-t border-black/10 pt-7">
-        <h3 className="eyebrow text-black/40">Price</h3>
+        <h3 className="eyebrow text-black/55">Price</h3>
         <div className="mt-4 grid gap-1">
           {priceRanges.map((range) => {
             const active = price === range.value;
@@ -182,7 +184,7 @@ function FilterPanel({
         </button>
       </section>
 
-      <p className="border-t border-black/10 pt-5 text-[10px] uppercase tracking-[.14em] text-black/35">
+      <p className="border-t border-black/10 pt-5 text-[10px] uppercase tracking-[.14em] text-black/55">
         {total} {total === 1 ? "piece" : "pieces"} in the edit
       </p>
     </div>
@@ -192,17 +194,25 @@ function FilterPanel({
 export function ShopPage() {
   const { data = [], isLoading, refetch } = useProducts();
   const [params, setParams] = useSearchParams();
-  const [sort, setSort] = useState("featured");
   const [activeSizes, setActiveSizes] = useState<string[]>([]);
   const [price, setPrice] = useState<string | null>(null);
   const [inStock, setInStock] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const requestedSort = params.get("sort") || "";
+  const sort = sorts.some((entry) => entry.value === requestedSort) ? requestedSort : "featured";
   const requestedCategory = params.get("category") || "All";
   const searchQuery = params.get("q") || "";
   const activeCategory = CATEGORIES.some((item) => item.name === requestedCategory) ? requestedCategory : "All";
   const activeCategoryTitle =
     activeCategory === "All" ? "The collection" : CATEGORIES.find((item) => item.name === activeCategory)?.title;
+
+  usePageMeta({
+    description:
+      activeCategory === "All"
+        ? "Shop the full RIVAL Nepal edit — graphic tees, hoodies, outerwear and accessories. Cash on delivery nationwide."
+        : `Shop ${activeCategoryTitle} from RIVAL Nepal — filter by size, colour and price. Cash on delivery nationwide.`,
+  });
 
   useEffect(() => {
     setFiltersOpen(false);
@@ -252,6 +262,7 @@ export function ShopPage() {
     if (sort === "low") return [...list].sort((a, b) => a.price - b.price);
     if (sort === "high") return [...list].sort((a, b) => b.price - a.price);
     if (sort === "name") return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    // "featured" and "new" keep the API order — the backend returns newest first.
     return list;
   }, [data, searchQuery, activeCategory, activeSizes, price, inStock, sort]);
 
@@ -269,7 +280,13 @@ export function ShopPage() {
     setActiveSizes([]);
     setPrice(null);
     setInStock(false);
-    setSort("featured");
+  }
+
+  function setSort(value: string) {
+    const next = new URLSearchParams(params);
+    if (value === "featured") next.delete("sort");
+    else next.set("sort", value);
+    setParams(next, { replace: true });
   }
 
   function setCategory(category: string) {
@@ -310,7 +327,7 @@ export function ShopPage() {
       <PageContainer className="border-b border-black/10 pb-10 pt-8 md:pb-14 md:pt-12">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow text-black/40">RIVAL — {activeCategoryTitle}</p>
+            <p className="eyebrow text-black/55">RIVAL — {activeCategoryTitle}</p>
             <h1 className="mt-4 text-[clamp(3rem,8vw,6.8rem)] font-bold uppercase leading-[.82]">
               {activeCategory === "All" ? (
                 <>
@@ -326,11 +343,11 @@ export function ShopPage() {
             </p>
           </div>
           <div className="hidden items-center gap-4 lg:flex">
-            <span className="text-[9px] uppercase tracking-[.2em] text-black/35">
+            <span className="text-[9px] uppercase tracking-[.2em] text-black/55">
               {isLoading ? "Loading" : `${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"}`}
             </span>
             <span className="h-px w-14 bg-black/20" />
-            <span className="text-[9px] uppercase tracking-[.2em] text-black/35">AW26</span>
+            <span className="text-[9px] uppercase tracking-[.2em] text-black/55">AW26</span>
           </div>
         </div>
       </PageContainer>
@@ -347,7 +364,7 @@ export function ShopPage() {
             <div className="relative mb-4">
               <Search
                 size={15}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/35"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/55"
                 aria-hidden="true"
               />
               <input
@@ -364,7 +381,7 @@ export function ShopPage() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center text-black/40 transition hover:text-black"
+                  className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center text-black/55 transition hover:text-black"
                 >
                   <X size={14} />
                 </button>
@@ -387,13 +404,13 @@ export function ShopPage() {
                 )}
               </button>
 
-              <p className="hidden text-[9px] uppercase tracking-[.18em] text-black/40 sm:block">
+              <p className="hidden text-[9px] uppercase tracking-[.18em] text-black/55 sm:block">
                 {isLoading ? "Loading pieces…" : `${filtered.length} ${filtered.length === 1 ? "piece" : "pieces"}`}
                 {activeCategory !== "All" && <span className="text-black/70"> · {activeCategoryTitle}</span>}
               </p>
 
               <label className="flex items-center gap-3">
-                <span className="text-[9px] font-medium uppercase tracking-[.18em] text-black/40">Sort</span>
+                <span className="text-[9px] font-medium uppercase tracking-[.18em] text-black/55">Sort</span>
                 <select
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
@@ -424,7 +441,7 @@ export function ShopPage() {
                 <h2 className="text-2xl font-bold uppercase">
                   {searchQuery ? "No pieces match that search." : "Nothing in this edit yet."}
                 </h2>
-                <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-black/50">
+                <p className="mx-auto mt-2 max-w-sm text-[12px] leading-6 text-black/55">
                   {searchQuery
                     ? "Try a different name or clear the search to see the full collection."
                     : "New pieces land every few weeks. Clear a filter or try another category in the meantime."}
@@ -448,7 +465,7 @@ export function ShopPage() {
 
             {filtered.length > 0 && (
               <div className="mt-16 border-t border-black/10 pt-8 text-center">
-                <p className="text-[10px] uppercase tracking-[.18em] text-black/35">End of the edit</p>
+                <p className="text-[10px] uppercase tracking-[.18em] text-black/55">End of the edit</p>
                 <Link
                   to={activeCategory === "All" ? "/lookbook" : "/shop"}
                   className="link-underline mt-3 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.18em]"

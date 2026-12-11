@@ -20,8 +20,8 @@ const steps: { status: OrderStatus; label: string; note: string; icon: typeof Ch
 ];
 
 const fieldClass =
-  "mt-2 h-auto w-full rounded-none border-0 border-b border-chalk/25 bg-transparent px-0 py-3 text-[13px] text-chalk placeholder:text-chalk/25 focus:border-chalk focus:ring-0";
-const labelClass = "text-[9px] font-medium uppercase tracking-[.24em] text-chalk/40";
+  "mt-2 h-auto w-full rounded-none border-0 border-b border-chalk/25 bg-transparent px-0 py-3 text-[13px] text-chalk placeholder:text-chalk/60 focus:border-chalk focus:ring-0";
+const labelClass = "text-[9px] font-medium uppercase tracking-[.24em] text-chalk/60";
 const errorClass = "mt-1.5 text-[10px] text-red-300";
 
 export function TrackOrderPage() {
@@ -51,7 +51,7 @@ export function TrackOrderPage() {
           <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Track order" }]} invert />
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <div>
-            <p className="eyebrow text-chalk/40">Order tracking</p>
+            <p className="eyebrow text-chalk/60">Order tracking</p>
             <h1 className="mt-4 text-[clamp(2.6rem,7vw,5.4rem)] font-bold uppercase leading-[.84]">
               Where's my
               <br />
@@ -123,10 +123,10 @@ export function TrackOrderPage() {
           {!order && !lookup.isError && !lookup.isPending && (
             <div className="border border-dashed border-black/25 px-6 py-16 text-center">
               <span className="mx-auto grid h-14 w-14 place-items-center border border-black/15">
-                <Package size={20} className="text-noir/35" />
+                <Package size={20} className="text-noir/55" />
               </span>
               <h2 className="mt-6 text-xl font-bold uppercase">Nothing to show yet.</h2>
-              <p className="mx-auto mt-3 max-w-sm text-[12px] leading-6 text-noir/50">
+              <p className="mx-auto mt-3 max-w-sm text-[12px] leading-6 text-noir/55">
                 Your order number is on the confirmation screen right after checkout. Still stuck? Email us and
                 we'll dig it out.
               </p>
@@ -144,11 +144,11 @@ export function TrackOrderPage() {
               <div className="border border-black/15 bg-white p-6 md:p-8">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <p className="text-[9px] uppercase tracking-[.24em] text-noir/40">Order {order.id}</p>
+                    <p className="text-[9px] uppercase tracking-[.24em] text-noir/55">Order {order.id}</p>
                     <h2 className="mt-3 text-[clamp(1.8rem,4vw,2.8rem)] font-bold uppercase leading-[.92]">
                       {order.status === "cancelled" ? "This order was cancelled." : `${ORDER_STATUS_LABEL[order.status]}.`}
                     </h2>
-                    <p className="mt-2 text-[12px] leading-6 text-noir/50">
+                    <p className="mt-2 text-[12px] leading-6 text-noir/55">
                       {order.status === "delivered"
                         ? "Delivered. Enjoy the piece."
                         : order.status === "cancelled"
@@ -176,7 +176,7 @@ export function TrackOrderPage() {
                         <li key={step.status} className="flex items-start gap-3 sm:flex-col sm:gap-3">
                           <span
                             className={`grid h-9 w-9 shrink-0 place-items-center border ${
-                              done ? "border-noir bg-noir text-chalk" : "border-black/15 text-noir/30"
+                              done ? "border-noir bg-noir text-chalk" : "border-black/15 text-noir/55"
                             }`}
                           >
                             <Icon size={14} strokeWidth={done ? 2.5 : 1.75} />
@@ -184,12 +184,12 @@ export function TrackOrderPage() {
                           <div>
                             <p
                               className={`text-[9px] font-semibold uppercase tracking-[.18em] ${
-                                done ? "text-noir" : "text-noir/40"
+                                done ? "text-noir" : "text-noir/55"
                               }`}
                             >
                               {step.label}
                             </p>
-                            <p className="mt-1 text-[10px] text-noir/40">{step.note}</p>
+                            <p className="mt-1 text-[10px] text-noir/55">{step.note}</p>
                           </div>
                         </li>
                       );
@@ -206,7 +206,7 @@ export function TrackOrderPage() {
                       <div key={`${item.name}-${index}`} className="flex justify-between gap-3 py-3.5">
                         <div className="min-w-0">
                           <p className="truncate text-[12px] font-medium uppercase tracking-[.06em]">{item.name}</p>
-                          <p className="mt-1.5 text-[10px] uppercase tracking-[.12em] text-noir/45">
+                          <p className="mt-1.5 text-[10px] uppercase tracking-[.12em] text-noir/55">
                             {item.color} / {item.size} / Qty {item.qty}
                           </p>
                         </div>
@@ -232,9 +232,9 @@ export function TrackOrderPage() {
 
                 <div className="space-y-6">
                   <div className="border border-black/15 bg-white p-6">
-                    <h3 className="text-[9px] uppercase tracking-[.24em] text-noir/40">Delivering to</h3>
+                    <h3 className="text-[9px] uppercase tracking-[.24em] text-noir/55">Delivering to</h3>
                     <p className="mt-3 text-[12px] font-semibold uppercase tracking-[.06em]">{order.customer.fullName}</p>
-                    <p className="mt-2 text-[11px] leading-6 text-noir/50">
+                    <p className="mt-2 text-[11px] leading-6 text-noir/55">
                       {order.customer.address}
                       <br />
                       {order.customer.city}, {order.customer.district}

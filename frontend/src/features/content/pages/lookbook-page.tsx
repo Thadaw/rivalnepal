@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
+import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { useReveal } from "@/shared/hooks/useReveal";
 
 const HERO_IMAGE =
@@ -58,6 +59,10 @@ const credits = [
 ];
 
 export function LookbookPage() {
+  usePageMeta({
+    description:
+      "RIVAL Nepal AW26 lookbook — campaign photography, styling notes and the pieces behind each look.",
+  });
   useReveal();
 
   return (
@@ -66,7 +71,7 @@ export function LookbookPage() {
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Lookbook" }]} />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow text-black/40">Campaign — after dark</p>
+            <p className="eyebrow text-black/55">Campaign — after dark</p>
             <h1 className="mt-4 text-[clamp(3rem,8.5vw,8rem)] font-bold uppercase leading-[.82]">
               Lookbook
               <br />
@@ -101,7 +106,7 @@ export function LookbookPage() {
             <p className="max-w-xl text-[clamp(1.4rem,3vw,2.4rem)] font-bold uppercase leading-[.94]">
               The city is quieter after midnight. The clothes should say more.
             </p>
-            <div className="flex shrink-0 gap-8 text-[8px] uppercase tracking-[.2em] text-chalk/45">
+            <div className="flex shrink-0 gap-8 text-[8px] uppercase tracking-[.2em] text-chalk/60">
               <span>Damauli</span>
               <span>AW26</span>
               <span>01 — 04</span>
@@ -138,7 +143,7 @@ export function LookbookPage() {
                   <h2 className="text-lg font-bold uppercase">{look.title}</h2>
                   <p className="mt-2 max-w-md text-[12px] leading-6 text-black/55">{look.copy}</p>
                 </div>
-                <span className="shrink-0 text-[8px] uppercase tracking-[.2em] text-black/35">{look.category}</span>
+                <span className="shrink-0 text-[8px] uppercase tracking-[.2em] text-black/55">{look.category}</span>
               </div>
             </Link>
           ))}
@@ -149,11 +154,11 @@ export function LookbookPage() {
         <PageContainer className="py-16 md:py-24">
           <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <div>
-              <p className="eyebrow text-chalk/35">Field notes</p>
+              <p className="eyebrow text-chalk/60">Field notes</p>
               <h2 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,4.4rem)] font-bold uppercase leading-[.88]">
                 No permission required.
               </h2>
-              <p className="mt-5 max-w-md text-[13px] leading-7 text-chalk/50">
+              <p className="mt-5 max-w-md text-[13px] leading-7 text-chalk/60">
                 Every look in this campaign is built from the current collection. Limited runs, no restocks, made
                 for the ones who move different.
               </p>
@@ -178,7 +183,7 @@ export function LookbookPage() {
           <dl className="mt-12 grid gap-5 border-t border-chalk/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {credits.map(([term, value]) => (
               <div key={term}>
-                <dt className="text-[8px] uppercase tracking-[.22em] text-chalk/35">{term}</dt>
+                <dt className="text-[8px] uppercase tracking-[.22em] text-chalk/60">{term}</dt>
                 <dd className="mt-1.5 text-[11px] uppercase tracking-[.12em] text-chalk/70">{value}</dd>
               </div>
             ))}

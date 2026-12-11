@@ -16,6 +16,8 @@ export function usePlaceOrder() {
       rememberOrder(order);
       clearCart();
       queryClient.invalidateQueries({ queryKey: ["account", "orders"] });
+      // Stock counts changed — refresh the catalogue so the next browse is accurate.
+      queryClient.invalidateQueries({ queryKey: ["products"] });
       navigate(`/order/${order.id}`, { replace: true, state: { order } });
     },
   });

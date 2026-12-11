@@ -1,17 +1,73 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import { Newsletter } from "@/features/newsletter/components/newsletter-section";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { useProducts } from "@/features/catalog/hooks/use-products";
+import { useRecentlyViewedStore } from "@/features/catalog/store/recently-viewed-store";
 import { useReveal } from "@/shared/hooks/useReveal";
 import { CATEGORIES } from "@/features/catalog/lib/catalog";
 import { BRAND } from "@/shared/lib/brand";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=88";
+const HERO_SLIDES = [
+  {
+    src: "/hero-rival.jpg",
+    alt: "Two models in black RIVAL tees beneath a brutalist concrete overpass",
+    position: "object-[62%_center]",
+  },
+  {
+    src: "/hero-brutalist.jpg",
+    alt: "Four models in RIVAL black and white tees and hoodies on concrete steps",
+    position: "object-center",
+  },
+];
 const LOOKBOOK_IMAGE =
   "https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=1400&q=85";
+const CAMPAIGN_IMAGE =
+  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1600&q=88";
+
+/** Crossfading hero slideshow with dot controls; autoplay respects reduced motion. */
+function HeroSlideshow() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (HERO_SLIDES.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <>
+      {HERO_SLIDES.map((slide, i) => (
+        <img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          aria-hidden={i !== index}
+          className={`mono absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${slide.position} ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      <div className="absolute bottom-8 left-6 z-10 flex gap-2" aria-label="Hero slides">
+        {HERO_SLIDES.map((slide, i) => (
+          <button
+            key={slide.src}
+            type="button"
+            aria-label={`Show slide ${i + 1}`}
+            aria-current={i === index}
+            onClick={() => setIndex(i)}
+            className={`h-1.5 w-6 transition ${i === index ? "bg-chalk" : "bg-chalk/35 hover:bg-chalk/70"}`}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
 
 /** Wireframe sphere used as the story panel's background mark. */
 function StoryGlobe() {
@@ -20,7 +76,7 @@ function StoryGlobe() {
       viewBox="0 0 400 400"
       fill="none"
       aria-hidden="true"
-      className="pointer-events-none absolute -right-28 top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 text-chalk/20 sm:block lg:-right-20 lg:h-[600px] lg:w-[600px]"
+      className="pointer-events-none absolute -right-28 top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 text-chalk/60 sm:block lg:-right-20 lg:h-[600px] lg:w-[600px]"
     >
       <circle cx="200" cy="200" r="184" stroke="currentColor" strokeWidth="0.9" />
       {[0, 30, 60, 90, 120, 150].map((angle) => (
@@ -41,6 +97,7 @@ function StoryGlobe() {
 
 export function HomePage() {
   const { data = [], isLoading } = useProducts();
+  const recent = useRecentlyViewedStore((state) => state.items).slice(0, 5);
   useReveal();
 
   const newDrops = data.slice(0, 5);
@@ -60,7 +117,7 @@ export function HomePage() {
               Wear{" "}
               <br />
               <span className="text-chalk/85">The</span>{" "}
-              <span className="relative inline-block text-chalk/45">
+              <span className="relative inline-block text-chalk/60">
                 Vision
                 <svg
                   viewBox="0 0 220 18"
@@ -90,17 +147,24 @@ export function HomePage() {
               staples cut for the city after dark.
             </p>
 
-            <div className="rise rise-3 mt-8">
+            <div className="rise rise-3 mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/shop"
                 className="group inline-flex h-12 items-center gap-3 bg-chalk px-7 text-[10px] font-semibold uppercase tracking-[.2em] text-black transition hover:bg-white"
               >
-                Shop the collection
+                Shop collection
                 <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/lookbook"
+                className="group inline-flex h-12 items-center gap-3 border border-chalk/35 px-7 text-[10px] font-semibold uppercase tracking-[.2em] text-chalk transition hover:border-chalk hover:bg-chalk hover:text-black"
+              >
+                Explore lookbook
+                <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
 
-            <div className="mt-12 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.22em] text-chalk/40">
+            <div className="mt-12 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.22em] text-chalk/60">
               <span className="text-chalk">AW26</span>
               <span className="h-px w-14 bg-chalk/30" aria-hidden="true" />
               <span>Damauli</span>
@@ -108,13 +172,17 @@ export function HomePage() {
           </div>
 
           <div className="relative min-h-[420px] overflow-hidden sm:min-h-[520px] lg:min-h-full">
-            <img
-              src={HERO_IMAGE}
-              alt="Model in a streetwear jacket against a wall of wheat-pasted posters"
-              className="mono absolute inset-0 h-full w-full object-cover object-[center_30%]"
-            />
+            <HeroSlideshow />
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/25 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/60 to-transparent lg:hidden" />
+
+            <span
+              aria-hidden="true"
+              className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
+            >
+              <span className="text-[8px] font-medium uppercase tracking-[.3em] text-chalk/70">Scroll</span>
+              <span className="h-9 w-px bg-gradient-to-b from-chalk/70 to-transparent" />
+            </span>
 
             <span className="absolute bottom-8 right-6 hidden -rotate-6 text-right font-display text-[22px] italic leading-[1.05] tracking-[-.02em] text-chalk/75 md:block">
               Rival
@@ -167,19 +235,19 @@ export function HomePage() {
         </PageContainer>
       </section>
 
-      {/* New drops */}
+      {/* New arrivals — the catalogue API returns the newest pieces first */}
       <section className="bg-white pb-14 md:pb-20">
         <PageContainer>
           <div className="flex items-end justify-between gap-6" data-reveal>
             <div>
-              <h2 className="text-[15px] font-bold uppercase tracking-[.06em] md:text-[18px]">New drops</h2>
-              <p className="mt-1.5 text-[11.5px] text-black/50">Fresh styles. Limited time.</p>
+              <h2 className="text-[15px] font-bold uppercase tracking-[.06em] md:text-[18px]">New arrivals</h2>
+              <p className="mt-1.5 text-[11.5px] text-black/55">The latest pieces from the studio.</p>
             </div>
             <Link
-              to="/shop"
+              to="/shop?sort=new"
               className="group flex shrink-0 items-center gap-2 text-[11px] font-medium transition hover:opacity-60"
             >
-              View all products
+              View all
               <ArrowRight size={13} className="transition group-hover:translate-x-1" />
             </Link>
           </div>
@@ -196,6 +264,49 @@ export function HomePage() {
               : newDrops.map((product, index) => (
                   <ProductCard key={product.id} product={product} priority={index < 3} />
                 ))}
+          </div>
+        </PageContainer>
+      </section>
+
+      {/* Brand campaign */}
+      <section className="relative overflow-hidden bg-black text-chalk">
+        <img
+          src={CAMPAIGN_IMAGE}
+          alt="Campaign — model in a structured winter jacket"
+          loading="lazy"
+          className="mono absolute inset-0 h-full w-full object-cover object-[center_30%] opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/25" />
+        <PageContainer className="relative py-20 md:py-28 lg:py-36">
+          <div className="max-w-2xl" data-reveal>
+            <p className="text-[9px] font-semibold uppercase tracking-[.36em] text-chalk/60">
+              AW26 — campaign
+            </p>
+            <h2 className="mt-5 text-[clamp(2.8rem,8vw,7rem)] font-bold uppercase leading-[.84] tracking-[-.04em]">
+              Not made
+              <br />
+              to follow.
+            </h2>
+            <p className="mt-6 max-w-md text-[13.5px] leading-7 text-chalk/65">
+              One point of view, cut in heavyweight cotton and weather-ready shells. The collection is built in
+              small batches — when a drop is gone, it stays gone.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                to="/shop"
+                className="group inline-flex h-12 items-center gap-3 bg-chalk px-7 text-[10px] font-semibold uppercase tracking-[.2em] text-black transition hover:bg-white"
+              >
+                Shop the collection
+                <ArrowRight size={14} className="transition group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/lookbook"
+                className="group inline-flex h-12 items-center gap-3 border border-chalk/35 px-7 text-[10px] font-semibold uppercase tracking-[.2em] text-chalk transition hover:border-chalk hover:bg-chalk hover:text-black"
+              >
+                View the lookbook
+                <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
           </div>
         </PageContainer>
       </section>
@@ -228,7 +339,7 @@ export function HomePage() {
         <div className="relative overflow-hidden bg-black px-6 py-16 text-chalk sm:px-10 md:py-20 lg:px-14 xl:px-20">
           <StoryGlobe />
           <div className="relative max-w-md">
-            <p className="text-[9px] font-semibold uppercase tracking-[.32em] text-chalk/45">Our story</p>
+            <p className="text-[9px] font-semibold uppercase tracking-[.32em] text-chalk/60">Our story</p>
             <h2 className="mt-4 text-[clamp(2.2rem,4.4vw,3.4rem)] font-bold leading-[.9] tracking-[-.035em]">
               Built for
               <br />
@@ -248,6 +359,27 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Recently viewed */}
+      {recent.length > 0 && (
+        <section className="bg-white pb-16 md:pb-24">
+          <PageContainer>
+            <div className="flex items-end justify-between gap-6" data-reveal>
+              <div>
+                <h2 className="text-[15px] font-bold uppercase tracking-[.06em] md:text-[18px]">
+                  Recently viewed
+                </h2>
+                <p className="mt-1.5 text-[11.5px] text-black/55">Pick up where you left off.</p>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 md:mt-7 lg:grid-cols-5 lg:gap-x-4">
+              {recent.map((product) => (
+                <ProductCard key={`recent-${product.id}`} product={product} />
+              ))}
+            </div>
+          </PageContainer>
+        </section>
+      )}
 
       <Newsletter />
     </div>

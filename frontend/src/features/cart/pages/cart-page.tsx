@@ -4,6 +4,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { useCartStore } from "@/features/cart/store/cart-store";
+import { SHIPPING_FEES } from "@/shared/lib/shipping";
 import { formatNPR } from "@/shared/lib/utils";
 
 export function CartPage() {
@@ -15,15 +16,15 @@ export function CartPage() {
     return (
       <PageContainer className="flex min-h-[64vh] flex-col items-center justify-center py-20 text-center">
         <span className="grid h-16 w-16 place-items-center border border-black/15">
-          <ShoppingBag size={22} className="text-black/40" />
+          <ShoppingBag size={22} className="text-black/55" />
         </span>
-        <p className="mt-7 eyebrow text-black/40">Your bag is empty</p>
+        <p className="mt-7 eyebrow text-black/55">Your bag is empty</p>
         <h1 className="mt-4 text-[clamp(2.6rem,7vw,5rem)] font-bold uppercase leading-[.86]">
           Nothing
           <br />
           here. Yet.
         </h1>
-        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/50">
+        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/55">
           The collection is waiting. Start with a category or browse everything.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -45,7 +46,7 @@ export function CartPage() {
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Shopping bag" }]} />
       <div className="mt-7 flex flex-col justify-between gap-5 border-b border-black/10 pb-7 md:flex-row md:items-end">
         <div>
-          <p className="text-[9px] uppercase tracking-[.28em] text-noir/40">
+          <p className="text-[9px] uppercase tracking-[.28em] text-noir/55">
             Your selection — {pieces} {pieces === 1 ? "piece" : "pieces"}
           </p>
           <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4.4rem)] font-bold uppercase leading-[.86]">
@@ -57,7 +58,7 @@ export function CartPage() {
           onClick={() => {
             if (window.confirm("Remove all pieces from your bag?")) clearCart();
           }}
-          className="flex w-fit items-center gap-2 text-[9px] font-medium uppercase tracking-[.2em] text-noir/40 transition hover:text-noir"
+          className="flex w-fit items-center gap-2 text-[9px] font-medium uppercase tracking-[.2em] text-noir/55 transition hover:text-noir"
         >
           <Trash2 size={12} /> Clear bag
         </button>
@@ -89,14 +90,14 @@ export function CartPage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="text-[8px] uppercase tracking-[.22em] text-noir/40">{item.product.category}</p>
+                      <p className="text-[8px] uppercase tracking-[.22em] text-noir/55">{item.product.category}</p>
                       <Link
                         to={`/product/${item.product.id}`}
                         className="mt-1 block truncate text-[13px] font-medium uppercase tracking-[.06em] hover:underline sm:text-[14px]"
                       >
                         {item.product.name}
                       </Link>
-                      <p className="mt-1.5 text-[11px] uppercase tracking-[.1em] text-noir/45">
+                      <p className="mt-1.5 text-[11px] uppercase tracking-[.1em] text-noir/55">
                         {item.color} / {item.size}
                       </p>
                       {variant && variant.stock < 5 && (
@@ -139,7 +140,7 @@ export function CartPage() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.product.id, item.size, item.color)}
-                      className="flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[.2em] text-noir/40 transition hover:text-noir"
+                      className="flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[.2em] text-noir/55 transition hover:text-noir"
                     >
                       <Trash2 size={12} /> Remove
                     </button>
@@ -157,12 +158,12 @@ export function CartPage() {
 
           <div className="space-y-3 px-6 py-5 text-[12px]">
             <div className="flex justify-between">
-              <span className="text-noir/50">Delivery</span>
-              <span className="text-noir/50">From Rs 100</span>
+              <span className="text-noir/55">Delivery</span>
+              <span className="text-noir/55">From Rs {SHIPPING_FEES.valley}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-noir/50">Payment</span>
-              <span className="text-noir/50">Cash on delivery</span>
+              <span className="text-noir/55">Payment</span>
+              <span className="text-noir/55">Cash on delivery</span>
             </div>
           </div>
 
@@ -170,7 +171,7 @@ export function CartPage() {
             <span className="text-[10px] uppercase tracking-[.2em]">Subtotal</span>
             <strong className="display text-2xl font-bold">{formatNPR(subtotal)}</strong>
           </div>
-          <p className="px-6 pb-5 text-[10px] uppercase leading-5 tracking-[.12em] text-noir/40">
+          <p className="px-6 pb-5 text-[10px] uppercase leading-5 tracking-[.12em] text-noir/55">
             Delivery is calculated at checkout by area.
           </p>
 
@@ -183,12 +184,12 @@ export function CartPage() {
 
             <Link
               to="/shop"
-              className="link-underline mx-auto mt-4 block w-fit text-[9px] font-medium uppercase tracking-[.2em] text-noir/45 hover:text-noir"
+              className="link-underline mx-auto mt-4 block w-fit text-[9px] font-medium uppercase tracking-[.2em] text-noir/55 hover:text-noir"
             >
               Continue shopping
             </Link>
 
-            <div className="mt-6 grid gap-2.5 border-t border-black/10 pt-5 text-[10px] uppercase tracking-[.12em] text-noir/45">
+            <div className="mt-6 grid gap-2.5 border-t border-black/10 pt-5 text-[10px] uppercase tracking-[.12em] text-noir/55">
               <span className="flex items-center gap-2">
                 <ShieldCheck size={13} /> Pay in cash when it arrives
               </span>

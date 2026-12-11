@@ -11,16 +11,17 @@ import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { checkoutSchema, type CheckoutValues } from "@/features/checkout/schemas/checkout-schema";
 import { usePlaceOrder } from "@/features/checkout/hooks/use-place-order";
 import { useCartStore } from "@/features/cart/store/cart-store";
+import { DELIVERY_AREAS, SHIPPING_FEES } from "@/shared/lib/shipping";
 import { formatNPR } from "@/shared/lib/utils";
 
-const SHIPPING = { valley: 100, outside: 200 } as const;
+const SHIPPING = SHIPPING_FEES;
 
 const DISTRICTS = [
   "Tanahun", "Kaski", "Kathmandu", "Lalitpur", "Bhaktapur", "Chitwan", "Biratnagar",
   "Birgunj", "Butwal", "Dharan", "Hetauda", "Nepalgunj", "Dhangadhi",
 ];
 
-const labelClass = "text-noir/50";
+const labelClass = "text-noir/55";
 const errorClass = "mt-1.5 text-[11px] text-error";
 const fieldClass = "mt-1.5";
 const sectionTitle = "display text-lg font-bold uppercase";
@@ -73,13 +74,13 @@ export function CheckoutPage() {
     return (
       <PageContainer className="flex min-h-[64vh] flex-col items-center justify-center py-20 text-center">
         <span className="grid h-16 w-16 place-items-center border border-black/15">
-          <ShoppingBag size={22} className="text-black/40" />
+          <ShoppingBag size={22} className="text-black/55" />
         </span>
-        <p className="mt-7 eyebrow text-black/40">Checkout</p>
+        <p className="mt-7 eyebrow text-black/55">Checkout</p>
         <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.4rem)] font-bold uppercase leading-[.86]">
           Your bag is empty.
         </h1>
-        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/50">
+        <p className="mt-5 max-w-sm text-[13px] leading-6 text-black/55">
           Add a piece to the bag before heading to checkout.
         </p>
         <Button asChild size="lg" className="mt-9">
@@ -96,17 +97,17 @@ export function CheckoutPage() {
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Bag", to: "/cart" }, { label: "Checkout" }]} />
       <Link
         to="/cart"
-        className="mt-6 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[.22em] text-black/45 transition hover:text-black"
+        className="mt-6 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[.22em] text-black/55 transition hover:text-black"
       >
         <ArrowLeft size={13} /> Back to bag
       </Link>
 
       <div className="mt-5 flex flex-col justify-between gap-4 border-b border-black/10 pb-7 md:flex-row md:items-end">
         <div>
-          <p className="text-[9px] uppercase tracking-[.28em] text-noir/40">Secure checkout — cash on delivery</p>
+          <p className="text-[9px] uppercase tracking-[.28em] text-noir/55">Secure checkout — cash on delivery</p>
           <h1 className="display mt-3 text-[clamp(2.4rem,6vw,4.4rem)] font-bold uppercase leading-[.86]">Checkout</h1>
         </div>
-        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[.14em] text-noir/40">
+        <p className="flex items-center gap-2 text-[10px] uppercase tracking-[.14em] text-noir/55">
           <Lock size={13} /> Details used for delivery only
         </p>
       </div>
@@ -120,9 +121,9 @@ export function CheckoutPage() {
           <section className="border-t border-black/15 pt-6">
             <div className="flex items-baseline justify-between">
               <h2 className={sectionTitle}>01 — Contact</h2>
-              <span className="text-[9px] uppercase tracking-[.18em] text-noir/35">Required</span>
+              <span className="text-[9px] uppercase tracking-[.18em] text-noir/55">Required</span>
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-noir/45">
+            <p className="mt-2 text-[11px] leading-5 text-noir/55">
               We use your phone number to confirm the order before it ships.
             </p>
 
@@ -136,10 +137,15 @@ export function CheckoutPage() {
                   autoComplete="name"
                   placeholder="Aarav Sharma"
                   aria-invalid={Boolean(errors.fullName)}
+                  aria-describedby={errors.fullName ? "fullName-error" : undefined}
                   className={fieldClass}
                   {...register("fullName")}
                 />
-                {errors.fullName && <p className={errorClass}>{errors.fullName.message}</p>}
+                {errors.fullName && (
+                  <p id="fullName-error" className={errorClass}>
+                    {errors.fullName.message}
+                  </p>
+                )}
               </div>
               <div>
                 <Label htmlFor="phone" className={labelClass}>
@@ -152,14 +158,19 @@ export function CheckoutPage() {
                   autoComplete="tel"
                   placeholder="98XXXXXXXX"
                   aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? "phone-error" : undefined}
                   className={fieldClass}
                   {...register("phone")}
                 />
-                {errors.phone && <p className={errorClass}>{errors.phone.message}</p>}
+                {errors.phone && (
+                  <p id="phone-error" className={errorClass}>
+                    {errors.phone.message}
+                  </p>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <Label htmlFor="email" className={labelClass}>
-                  Email <span className="normal-case tracking-normal text-noir/30">(optional)</span>
+                  Email <span className="normal-case tracking-normal text-noir/55">(optional)</span>
                 </Label>
                 <Input
                   id="email"
@@ -167,10 +178,15 @@ export function CheckoutPage() {
                   autoComplete="email"
                   placeholder="you@email.com"
                   aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "email-error" : undefined}
                   className={fieldClass}
                   {...register("email")}
                 />
-                {errors.email && <p className={errorClass}>{errors.email.message}</p>}
+                {errors.email && (
+                  <p id="email-error" className={errorClass}>
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -178,9 +194,9 @@ export function CheckoutPage() {
           <section className="border-t border-black/15 pt-6">
             <div className="flex items-baseline justify-between">
               <h2 className={sectionTitle}>02 — Delivery</h2>
-              <span className="text-[9px] uppercase tracking-[.18em] text-noir/35">Nationwide</span>
+              <span className="text-[9px] uppercase tracking-[.18em] text-noir/55">Nationwide</span>
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-noir/45">
+            <p className="mt-2 text-[11px] leading-5 text-noir/55">
               Street address, ward and a landmark help the rider find you.
             </p>
 
@@ -195,6 +211,7 @@ export function CheckoutPage() {
                   autoComplete="address-level1"
                   placeholder="Tanahun"
                   aria-invalid={Boolean(errors.district)}
+                  aria-describedby={errors.district ? "district-error" : undefined}
                   className={fieldClass}
                   {...register("district")}
                 />
@@ -203,7 +220,11 @@ export function CheckoutPage() {
                     <option key={district} value={district} />
                   ))}
                 </datalist>
-                {errors.district && <p className={errorClass}>{errors.district.message}</p>}
+                {errors.district && (
+                  <p id="district-error" className={errorClass}>
+                    {errors.district.message}
+                  </p>
+                )}
               </div>
               <div>
                 <Label htmlFor="city" className={labelClass}>
@@ -214,10 +235,15 @@ export function CheckoutPage() {
                   autoComplete="address-level2"
                   placeholder="Damauli"
                   aria-invalid={Boolean(errors.city)}
+                  aria-describedby={errors.city ? "city-error" : undefined}
                   className={fieldClass}
                   {...register("city")}
                 />
-                {errors.city && <p className={errorClass}>{errors.city.message}</p>}
+                {errors.city && (
+                  <p id="city-error" className={errorClass}>
+                    {errors.city.message}
+                  </p>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <Label htmlFor="address" className={labelClass}>
@@ -228,35 +254,40 @@ export function CheckoutPage() {
                   autoComplete="street-address"
                   placeholder="House number, street, ward"
                   aria-invalid={Boolean(errors.address)}
+                  aria-describedby={errors.address ? "address-error" : undefined}
                   className={fieldClass}
                   {...register("address")}
                 />
-                {errors.address && <p className={errorClass}>{errors.address.message}</p>}
+                {errors.address && (
+                  <p id="address-error" className={errorClass}>
+                    {errors.address.message}
+                  </p>
+                )}
               </div>
               <div className="sm:col-span-2">
                 <Label htmlFor="landmark" className={labelClass}>
-                  Landmark <span className="normal-case tracking-normal text-noir/30">(optional)</span>
+                  Landmark <span className="normal-case tracking-normal text-noir/55">(optional)</span>
                 </Label>
                 <Input
                   id="landmark"
                   placeholder="Near the old bookstore"
                   aria-invalid={Boolean(errors.landmark)}
+                  aria-describedby={errors.landmark ? "landmark-error" : undefined}
                   className={fieldClass}
                   {...register("landmark")}
                 />
-                {errors.landmark && <p className={errorClass}>{errors.landmark.message}</p>}
+                {errors.landmark && (
+                  <p id="landmark-error" className={errorClass}>
+                    {errors.landmark.message}
+                  </p>
+                )}
               </div>
             </div>
 
             <fieldset className="mt-6">
               <legend className={labelClass}>Delivery area</legend>
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                {(
-                  [
-                    { value: "valley", label: "Damauli & Pokhara area", note: "Damauli, Pokhara, Tanahun, Kaski", price: SHIPPING.valley },
-                    { value: "outside", label: "Outside the area", note: "Everywhere else in Nepal", price: SHIPPING.outside },
-                  ] as const
-                ).map((option) => (
+                {DELIVERY_AREAS.map((option) => (
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 border p-4 transition ${
@@ -271,8 +302,10 @@ export function CheckoutPage() {
                     />
                     <span className="min-w-0">
                       <span className="block text-[12px] font-medium uppercase tracking-[.08em]">{option.label}</span>
-                      <span className="mt-1 block text-[10px] text-noir/45">{option.note}</span>
-                      <span className="mt-1.5 block text-[11px] font-semibold">{formatNPR(option.price)} delivery</span>
+                      <span className="mt-1 block text-[10px] text-noir/55">{option.note}</span>
+                      <span className="mt-1.5 block text-[11px] font-semibold">
+                        {formatNPR(SHIPPING_FEES[option.value])} delivery
+                      </span>
                     </span>
                   </label>
                 ))}
@@ -281,23 +314,29 @@ export function CheckoutPage() {
 
             <div className="mt-6">
               <Label htmlFor="note" className={labelClass}>
-                Order note <span className="normal-case tracking-normal text-noir/30">(optional)</span>
+                Order note <span className="normal-case tracking-normal text-noir/55">(optional)</span>
               </Label>
               <Textarea
                 id="note"
                 rows={3}
                 placeholder="Delivery instructions, preferred time, or a gift note…"
+                aria-invalid={Boolean(errors.note)}
+                aria-describedby={errors.note ? "note-error" : undefined}
                 className={`${fieldClass} min-h-24 resize-none`}
                 {...register("note")}
               />
-              {errors.note && <p className={errorClass}>{errors.note.message}</p>}
+              {errors.note && (
+                <p id="note-error" className={errorClass}>
+                  {errors.note.message}
+                </p>
+              )}
             </div>
           </section>
 
           <section className="border-t border-black/15 pt-6">
             <div className="flex items-baseline justify-between">
               <h2 className={sectionTitle}>03 — Payment</h2>
-              <span className="text-[9px] uppercase tracking-[.18em] text-noir/35">No advance payment</span>
+              <span className="text-[9px] uppercase tracking-[.18em] text-noir/55">No advance payment</span>
             </div>
             <div className="mt-5 flex items-start gap-3 border border-noir p-4">
               <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-noir">
@@ -305,11 +344,11 @@ export function CheckoutPage() {
               </span>
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[.08em]">Cash on delivery</p>
-                <p className="mt-1 text-[11px] leading-5 text-noir/50">
+                <p className="mt-1 text-[11px] leading-5 text-noir/55">
                   Pay the rider in cash when your order arrives. No card, no advance payment.
                 </p>
               </div>
-              <Lock size={14} className="ml-auto shrink-0 text-noir/30" />
+              <Lock size={14} className="ml-auto shrink-0 text-noir/55" />
             </div>
           </section>
 
@@ -323,7 +362,7 @@ export function CheckoutPage() {
         <aside className="h-fit bg-noir text-chalk lg:sticky lg:top-24">
           <div className="flex items-center justify-between border-b border-chalk/10 px-6 py-5">
             <h2 className="display text-lg font-bold uppercase">Your order</h2>
-            <span className="text-[9px] uppercase tracking-[.2em] text-chalk/45">
+            <span className="text-[9px] uppercase tracking-[.2em] text-chalk/60">
               {pieces} {pieces === 1 ? "piece" : "pieces"}
             </span>
           </div>
@@ -343,7 +382,7 @@ export function CheckoutPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[11px] font-medium uppercase tracking-[.06em]">{item.product.name}</p>
-                  <p className="mt-1 text-[9px] uppercase tracking-[.14em] text-chalk/40">
+                  <p className="mt-1 text-[9px] uppercase tracking-[.14em] text-chalk/60">
                     {item.color} / {item.size}
                   </p>
                   <p className="mt-1.5 text-[11px] text-chalk/80">{formatNPR(item.product.price * item.quantity)}</p>
@@ -354,11 +393,11 @@ export function CheckoutPage() {
 
           <div className="space-y-2.5 border-t border-chalk/10 px-6 py-4 text-[11px]">
             <div className="flex justify-between">
-              <span className="text-chalk/50">Subtotal</span>
+              <span className="text-chalk/60">Subtotal</span>
               <span>{formatNPR(subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-chalk/50">Delivery</span>
+              <span className="text-chalk/60">Delivery</span>
               <span>{formatNPR(shipping)}</span>
             </div>
           </div>
@@ -385,11 +424,11 @@ export function CheckoutPage() {
               )}
             </button>
 
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[9px] uppercase tracking-[.14em] text-chalk/40">
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[9px] uppercase tracking-[.14em] text-chalk/60">
               <Check size={11} /> Confirm with the rider — no advance payment
             </p>
 
-            <div className="mt-5 grid gap-2.5 border-t border-chalk/10 pt-5 text-[9px] uppercase tracking-[.14em] text-chalk/40">
+            <div className="mt-5 grid gap-2.5 border-t border-chalk/10 pt-5 text-[9px] uppercase tracking-[.14em] text-chalk/60">
               <span className="flex items-center gap-2">
                 <ShieldCheck size={12} /> Your details are only used for delivery
               </span>

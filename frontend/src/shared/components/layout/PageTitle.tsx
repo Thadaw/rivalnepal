@@ -9,6 +9,7 @@ const TITLES: Record<string, string> = {
   "/shop": `Shop — ${brand}`,
   "/categories": `Categories — ${brand}`,
   "/cart": `Cart — ${brand}`,
+  "/wishlist": `Wishlist — ${brand}`,
   "/checkout": `Checkout — ${brand}`,
   "/login": `Sign in — ${brand}`,
   "/signup": `Create account — ${brand}`,
@@ -18,22 +19,12 @@ const TITLES: Record<string, string> = {
   "/lookbook": `Lookbook — ${brand}`,
 };
 
-const POLICY_TITLES: Record<string, string> = {
-  "shipping-returns": "Shipping & returns",
-  "size-guide": "Size guide",
-  privacy: "Privacy",
-  terms: "Terms",
-};
+/** Routes that set their own document.title once their data loads. */
+const SELF_MANAGED = ["/product/", "/policies/", "/order/"];
 
 export function PageTitle() {
   const { pathname } = useLocation();
-  const policySlug = pathname.startsWith("/policies/") ? pathname.split("/")[2] : "";
-  const title =
-    TITLES[pathname] ??
-    (pathname.startsWith("/product/") ? `Product — ${brand}` : undefined) ??
-    (policySlug ? `${POLICY_TITLES[policySlug] ?? "Policies"} — ${brand}` : undefined) ??
-    `${brand} — Luxury Men's Streetwear`;
-
-  usePageTitle(title);
+  const selfManaged = SELF_MANAGED.some((prefix) => pathname.startsWith(prefix));
+  usePageTitle(selfManaged ? undefined : (TITLES[pathname] ?? `${brand} — Luxury Men's Streetwear`));
   return null;
 }

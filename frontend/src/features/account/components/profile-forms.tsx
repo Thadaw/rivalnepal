@@ -46,7 +46,7 @@ export function ProfileForms({ user }: { user: AuthUser }) {
         noValidate
       >
         <h2 className="text-[11px] font-semibold uppercase tracking-[.18em]">Display name</h2>
-        <p className="mt-1.5 text-[11px] leading-5 text-black/45">Shown on your account. Email stays unchanged.</p>
+        <p className="mt-1.5 text-[11px] leading-5 text-black/55">Shown on your account. Email stays unchanged.</p>
 
         <div className="mt-5">
           <FormField
@@ -85,7 +85,7 @@ export function ProfileForms({ user }: { user: AuthUser }) {
         noValidate
       >
         <h2 className="text-[11px] font-semibold uppercase tracking-[.18em]">Password</h2>
-        <p className="mt-1.5 text-[11px] leading-5 text-black/45">
+        <p className="mt-1.5 text-[11px] leading-5 text-black/55">
           Use at least 8 characters. You stay signed in after changing it.
         </p>
 

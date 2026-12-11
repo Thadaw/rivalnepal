@@ -36,3 +36,9 @@ export type Product = {
   featured?: boolean;
   designName?: string;
 };
+
+export type ProductCardProps = {
+  product: Product;
+  /** Eager-load the image for above-the-fold cards. */
+  priority?: boolean;
+};

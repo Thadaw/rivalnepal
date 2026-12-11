@@ -28,12 +28,13 @@ import { BrandStoryPage } from "@/features/content/pages/brand-story-page";
 import { LookbookPage } from "@/features/content/pages/lookbook-page";
 import { PolicyPage } from "@/features/content/pages/policy-page";
 import { TrackOrderPage } from "@/features/orders/pages/track-order-page";
+import { WishlistPage } from "@/features/wishlist/pages/wishlist-page";
 import { MainLayout } from "@/shared/components/layout/MainLayout";
 
 function AdminFallback() {
   return (
     <div className="grid min-h-[70vh] place-items-center">
-      <p className="text-[10px] uppercase tracking-[.24em] text-black/30">Loading workspace…</p>
+      <p className="text-[10px] uppercase tracking-[.24em] text-black/55">Loading workspace…</p>
     </div>
   );
 }
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/categories" element={<CategoriesPage />} />
         <Route path="/product/:id" element={<ProductDetailsPage />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/signup" element={<AuthPage mode="signup" />} />
         <Route path="/account" element={<AccountPage />} />

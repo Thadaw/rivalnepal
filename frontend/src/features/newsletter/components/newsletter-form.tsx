@@ -26,7 +26,7 @@ export function NewsletterForm({ dark = true }: { dark?: boolean }) {
 
   return (
     <form onSubmit={submit} className="w-full" noValidate>
-      <Label htmlFor="newsletter-email" className={dark ? "text-chalk/40" : "text-black/45"}>
+      <Label htmlFor="newsletter-email" className={dark ? "text-chalk/60" : "text-black/55"}>
         Email address
       </Label>
       <div
@@ -44,7 +44,7 @@ export function NewsletterForm({ dark = true }: { dark?: boolean }) {
           aria-describedby="newsletter-status"
           className={cn(
             "h-14 w-full border-0 bg-transparent px-0 text-[14px] focus:ring-0",
-            dark ? "text-chalk placeholder:text-chalk/25" : "text-black placeholder:text-black/30",
+            dark ? "text-chalk placeholder:text-chalk/60" : "text-black placeholder:text-black/55",
           )}
           {...register("email")}
         />
@@ -77,8 +77,8 @@ export function NewsletterForm({ dark = true }: { dark?: boolean }) {
                 ? "text-chalk"
                 : "text-black"
               : dark
-                ? "text-chalk/35"
-                : "text-black/40",
+                ? "text-chalk/60"
+                : "text-black/55",
         )}
       >
         {errors.email?.message ??

@@ -1,12 +1,9 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { BRAND } from "@/shared/lib/brand";
 import { PageContainer } from "./PageContainer";
 
-const messages = [
-  "Delivery from Rs 100 — local rate",
-  "New drop — After Hours",
-  "Cash on delivery nationwide",
-];
+const messages: readonly string[] = BRAND.announcements;
 
 export function AnnouncementBar() {
   const [open, setOpen] = useState(true);
@@ -35,7 +32,7 @@ export function AnnouncementBar() {
                   className="flex items-center whitespace-nowrap text-[8px] font-medium uppercase tracking-[.24em] text-chalk/65"
                 >
                   {message}
-                  <span className="mx-4 text-chalk/30">/</span>
+                  <span className="mx-4 text-chalk/60">/</span>
                 </span>
               ))}
             </div>
@@ -46,7 +43,7 @@ export function AnnouncementBar() {
       <button
         type="button"
         onClick={() => setOpen(false)}
-        className="absolute right-3 top-1/2 hidden -translate-y-1/2 p-1 text-chalk/40 transition hover:text-chalk sm:block"
+        className="absolute right-3 top-1/2 hidden -translate-y-1/2 p-1 text-chalk/60 transition hover:text-chalk sm:block"
         aria-label="Dismiss announcement"
       >
         <X size={13} />

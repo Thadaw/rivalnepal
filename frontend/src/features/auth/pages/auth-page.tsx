@@ -56,10 +56,10 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <div className="relative flex h-full flex-col justify-between p-6 text-chalk md:p-10">
           <Link to="/" className="flex w-fit items-baseline gap-1" aria-label={`${BRAND.name} home`}>
             <span className="display text-[22px] font-bold uppercase leading-none">{BRAND.name}</span>
-            <span className="text-[9px] text-chalk/50">{BRAND.mark}</span>
+            <span className="text-[9px] text-chalk/60">{BRAND.mark}</span>
           </Link>
           <div className="max-w-md">
-            <p className="eyebrow text-chalk/50">Private access</p>
+            <p className="eyebrow text-chalk/60">Private access</p>
             <p className="mt-3 text-[clamp(1.8rem,3.4vw,3rem)] font-bold uppercase leading-[.9]">
               The inner circle.
             </p>
@@ -74,12 +74,12 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <div className="w-full max-w-[420px]">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[.2em] text-black/45 transition hover:text-black"
+            className="inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[.2em] text-black/55 transition hover:text-black"
           >
             <ArrowLeft size={13} /> Back to store
           </Link>
 
-          <p className="mt-10 eyebrow text-black/40">{isSignup ? "Create account" : "Welcome back"}</p>
+          <p className="mt-10 eyebrow text-black/55">{isSignup ? "Create account" : "Welcome back"}</p>
           <h1 className="mt-3 text-[clamp(2.8rem,5vw,4.4rem)] font-bold uppercase leading-[.86]">
             {isSignup ? (
               <>
@@ -99,7 +99,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
           <form onSubmit={submit} noValidate className="mt-9 grid gap-5">
             <div>
-              <Label htmlFor="email" className="text-black/45">
+              <Label htmlFor="email" className="text-black/55">
                 Email
               </Label>
               <Input
@@ -114,7 +114,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
               {errors.email && <p className="mt-1.5 text-[11px] text-error">{errors.email.message}</p>}
             </div>
             <div>
-              <Label htmlFor="password" className="text-black/45">
+              <Label htmlFor="password" className="text-black/55">
                 Password
               </Label>
               <Input
@@ -137,7 +137,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
             </Button>
           </form>
 
-          <p className="mt-7 border-t border-black/10 pt-6 text-[11px] text-black/50">
+          <p className="mt-7 border-t border-black/10 pt-6 text-[11px] text-black/55">
             {isSignup ? "Already have an account?" : `New to ${BRAND.name}?`}{" "}
             <Link
               to={isSignup ? "/login" : "/signup"}
@@ -147,7 +147,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
               {isSignup ? "Log in" : "Create an account"}
             </Link>
           </p>
-          <p className="mt-3 text-[9px] uppercase leading-5 tracking-[.16em] text-black/30">
+          <p className="mt-3 text-[9px] uppercase leading-5 tracking-[.16em] text-black/55">
             By continuing you agree to our{" "}
             <Link to="/policies/terms" className="underline underline-offset-2 hover:text-black">
               terms

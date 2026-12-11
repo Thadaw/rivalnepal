@@ -33,11 +33,11 @@ export function Footer() {
           <div>
             <p className="display text-[30px] font-bold uppercase leading-none">
               {BRAND.name}
-              <span className="ml-1 align-super text-[10px] font-medium text-chalk/50">{BRAND.mark}</span>
+              <span className="ml-1 align-super text-[10px] font-medium text-chalk/60">{BRAND.mark}</span>
             </p>
-            <p className="mt-3 text-[9px] uppercase tracking-[.26em] text-chalk/50">{BRAND.descriptor}</p>
-            <p className="mt-5 max-w-[19rem] text-[13px] leading-6 text-chalk/50">{BRAND.tagline}</p>
-            <p className="mt-6 text-[9px] uppercase tracking-[.26em] text-chalk/50">{BRAND.city}</p>
+            <p className="mt-3 text-[9px] uppercase tracking-[.26em] text-chalk/60">{BRAND.descriptor}</p>
+            <p className="mt-5 max-w-[19rem] text-[13px] leading-6 text-chalk/60">{BRAND.tagline}</p>
+            <p className="mt-6 text-[9px] uppercase tracking-[.26em] text-chalk/60">{BRAND.city}</p>
             <a
               href={`mailto:${BRAND.email}`}
               className="link-underline mt-4 inline-block text-[13px] text-chalk/70 hover:text-chalk"
@@ -47,7 +47,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 eyebrow-sm text-chalk/50">Shop</p>
+            <p className="mb-5 eyebrow-sm text-chalk/60">Shop</p>
             <div className="grid gap-2.5 text-[13px] text-chalk/70">
               <Link to="/shop" className="link-underline w-fit hover:text-chalk">
                 All pieces
@@ -65,7 +65,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 eyebrow-sm text-chalk/50">World of RIVAL</p>
+            <p className="mb-5 eyebrow-sm text-chalk/60">World of RIVAL</p>
             <div className="grid gap-2.5 text-[13px] text-chalk/70">
               {worldLinks.map((link) => (
                 <Link key={link.label} to={link.to} className="link-underline w-fit hover:text-chalk">
@@ -76,7 +76,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 eyebrow-sm text-chalk/50">Client care</p>
+            <p className="mb-5 eyebrow-sm text-chalk/60">Client care</p>
             <div className="grid gap-2.5 text-[13px] text-chalk/70">
               {careLinks.map((link) => (
                 <Link key={link.label} to={link.to} className="link-underline w-fit hover:text-chalk">
@@ -95,14 +95,14 @@ export function Footer() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[.2em] text-chalk/50 transition hover:text-chalk"
+                className="group inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[.2em] text-chalk/60 transition hover:text-chalk"
               >
                 {social.label}
-                <ArrowUpRight size={11} className="text-chalk/25 transition group-hover:text-chalk" />
+                <ArrowUpRight size={11} className="text-chalk/60 transition group-hover:text-chalk" />
               </a>
             ))}
           </div>
-          <p className="text-[9px] uppercase tracking-[.2em] text-chalk/50">
+          <p className="text-[9px] uppercase tracking-[.2em] text-chalk/60">
             Cash on delivery · Shipped from {BRAND.city.split(" · ")[0]}
           </p>
         </div>
@@ -116,7 +116,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 border-t border-chalk/10 py-6 text-[9px] uppercase tracking-[.22em] text-chalk/50 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-t border-chalk/10 py-6 text-[9px] uppercase tracking-[.22em] text-chalk/60 sm:flex-row sm:items-center">
           <span>
             © {new Date().getFullYear()} {BRAND.name}. All rights reserved.
           </span>

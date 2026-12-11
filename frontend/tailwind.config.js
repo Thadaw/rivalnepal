@@ -14,22 +14,25 @@ export default {
         border: "hsl(var(--border))",
         card: "hsl(var(--card))",
 
-        /* NEXORA brand architecture */
+        /* RIVAL brand architecture — monochrome luxury */
+        black: "#090909",
+        white: "#FFFFFF",
         brand: {
-          black: "#000000",
+          black: "#090909",
           white: "#FFFFFF",
-          offwhite: "#F5F5F2",
-          charcoal: "#171717",
+          surface: "#F3F3F3",
+          charcoal: "#151515",
           darkgray: "#303030",
-          lightgray: "#E8E8E8",
+          lightgray: "#E5E5E5",
         },
-        ink: { DEFAULT: "#000000", soft: "#171717", muted: "#303030" },
-        noir: "#000000",
-        chalk: "#F5F5F2",
+        surface: "#F3F3F3",
+        ink: { DEFAULT: "#090909", soft: "#171717", muted: "#303030" },
+        noir: "#090909",
+        chalk: "#F3F3F3",
         charcoal: "#171717",
         graphite: "#303030",
-        ash: "#E8E8E8",
-        bone: { DEFAULT: "#F5F5F2", deep: "#E8E8E8" },
+        ash: "#E5E5E5",
+        bone: { DEFAULT: "#F3F3F3", deep: "#E5E5E5" },
 
         /* Functional colours stay outside the brand palette */
         success: { DEFAULT: "#16794C", light: "#E9F4EE" },

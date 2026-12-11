@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { CartDrawer } from "@/features/cart/components/cart-drawer";
+import { QuickView } from "@/features/catalog/components/quick-view";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
@@ -38,6 +40,8 @@ export function MainLayout() {
         </main>
       </div>
       <Footer />
+      <CartDrawer />
+      <QuickView />
     </div>
   );
 }

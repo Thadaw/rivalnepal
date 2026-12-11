@@ -17,7 +17,7 @@ export function Breadcrumbs({
       aria-label="Breadcrumb"
       className={cn(
         "flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-medium uppercase tracking-[.22em]",
-        invert ? "text-chalk/45" : "text-black/40",
+        invert ? "text-chalk/60" : "text-black/55",
         className,
       )}
     >

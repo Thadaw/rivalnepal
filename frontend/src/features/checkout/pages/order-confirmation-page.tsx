@@ -5,6 +5,7 @@ import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { Button } from "@/shared/components/ui/button";
 import { recallOrder } from "@/features/checkout/lib/last-order";
 import type { PlacedOrder } from "@/features/orders/types";
+import { usePageTitle } from "@/shared/hooks/usePageTitle";
 import { formatNPR } from "@/shared/lib/utils";
 import { BRAND } from "@/shared/lib/brand";
 
@@ -22,18 +23,19 @@ export function OrderConfirmationPage() {
   const fromState = (location.state as { order?: PlacedOrder } | null)?.order;
   const stored = recallOrder();
   const order = fromState ?? (stored && stored.id === id ? stored : null);
+  usePageTitle(`Order ${id || "confirmation"} — ${BRAND.name}${BRAND.mark}`);
 
   if (!order) {
     return (
       <PageContainer className="flex min-h-[64vh] flex-col items-center justify-center py-20 text-center">
         <span className="grid h-16 w-16 place-items-center border border-black/15">
-          <Package size={22} className="text-black/40" />
+          <Package size={22} className="text-black/55" />
         </span>
-        <p className="mt-7 eyebrow text-black/40">Order {id}</p>
+        <p className="mt-7 eyebrow text-black/55">Order {id}</p>
         <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,4rem)] font-bold uppercase leading-[.88]">
           We can't find those details.
         </h1>
-        <p className="mt-5 max-w-md text-[13px] leading-6 text-black/50">
+        <p className="mt-5 max-w-md text-[13px] leading-6 text-black/55">
           Order details are only available right after checkout in this browser. If you need a copy, email us with
           your order number.
         </p>
@@ -81,19 +83,19 @@ export function OrderConfirmationPage() {
 
             <dl className="grid min-w-[260px] grid-cols-2 gap-x-8 gap-y-5 border-t border-chalk/15 pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
               <div>
-                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/35">Order number</dt>
+                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/60">Order number</dt>
                 <dd className="mt-1.5 text-[13px] font-semibold tracking-[.04em]">{order.id}</dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/35">Placed</dt>
+                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/60">Placed</dt>
                 <dd className="mt-1.5 text-[13px] text-chalk/75">{placedOn}</dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/35">Payment</dt>
+                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/60">Payment</dt>
                 <dd className="mt-1.5 text-[13px] text-chalk/75">Cash on delivery</dd>
               </div>
               <div>
-                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/35">Total</dt>
+                <dt className="text-[8px] uppercase tracking-[.24em] text-chalk/60">Total</dt>
                 <dd className="mt-1.5 text-[13px] font-semibold">{formatNPR(order.total)}</dd>
               </div>
             </dl>
@@ -113,7 +115,7 @@ export function OrderConfirmationPage() {
                   <li key={step.label} className="flex items-start gap-3 sm:flex-col sm:gap-3">
                     <span
                       className={`grid h-9 w-9 shrink-0 place-items-center border ${
-                        done ? "border-noir bg-noir text-chalk" : "border-black/15 text-noir/35"
+                        done ? "border-noir bg-noir text-chalk" : "border-black/15 text-noir/55"
                       }`}
                     >
                       <Icon size={14} strokeWidth={done ? 2.5 : 1.75} />
@@ -121,12 +123,12 @@ export function OrderConfirmationPage() {
                     <div>
                       <p
                         className={`text-[9px] font-semibold uppercase tracking-[.18em] ${
-                          done ? "text-noir" : "text-noir/45"
+                          done ? "text-noir" : "text-noir/55"
                         }`}
                       >
                         {step.label}
                       </p>
-                      <p className="mt-1 text-[10px] text-noir/40">{step.note}</p>
+                      <p className="mt-1 text-[10px] text-noir/55">{step.note}</p>
                     </div>
                   </li>
                 );
@@ -140,7 +142,7 @@ export function OrderConfirmationPage() {
                 <h2 className="display text-lg font-bold uppercase">Your pieces</h2>
                 <Link
                   to="/shop"
-                  className="link-underline text-[9px] uppercase tracking-[.18em] text-noir/45 hover:text-noir"
+                  className="link-underline text-[9px] uppercase tracking-[.18em] text-noir/55 hover:text-noir"
                 >
                   Keep shopping
                 </Link>
@@ -154,7 +156,7 @@ export function OrderConfirmationPage() {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-[12px] font-medium uppercase tracking-[.06em]">{item.name}</p>
-                      <p className="mt-1.5 text-[10px] uppercase tracking-[.12em] text-noir/45">
+                      <p className="mt-1.5 text-[10px] uppercase tracking-[.12em] text-noir/55">
                         {item.color} / {item.size} / Qty {item.qty}
                       </p>
                     </div>
@@ -165,11 +167,11 @@ export function OrderConfirmationPage() {
 
               <div className="mt-5 space-y-2.5 text-[12px]">
                 <div className="flex justify-between">
-                  <span className="text-noir/50">Subtotal</span>
+                  <span className="text-noir/55">Subtotal</span>
                   <span>{formatNPR(order.subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-noir/50">Delivery</span>
+                  <span className="text-noir/55">Delivery</span>
                   <span>{formatNPR(order.shipping)}</span>
                 </div>
                 <div className="flex items-baseline justify-between border-t border-black/10 pt-3">
@@ -178,16 +180,16 @@ export function OrderConfirmationPage() {
                 </div>
               </div>
 
-              <p className="mt-4 border border-black/15 px-4 py-3 text-[10px] uppercase leading-5 tracking-[.12em] text-noir/50">
+              <p className="mt-4 border border-black/15 px-4 py-3 text-[10px] uppercase leading-5 tracking-[.12em] text-noir/55">
                 Keep {formatNPR(order.total)} ready in cash for the rider. No online payment was taken.
               </p>
             </section>
 
             <div className="space-y-6">
               <div className="border border-black/15 bg-white p-5">
-                <h2 className="text-[9px] uppercase tracking-[.24em] text-noir/40">Delivering to</h2>
+                <h2 className="text-[9px] uppercase tracking-[.24em] text-noir/55">Delivering to</h2>
                 <p className="mt-3 text-[12px] font-semibold uppercase tracking-[.06em]">{order.customer.fullName}</p>
-                <p className="mt-2 text-[11px] leading-6 text-noir/50">
+                <p className="mt-2 text-[11px] leading-6 text-noir/55">
                   {order.customer.address}
                   <br />
                   {order.customer.city}, {order.customer.district}
@@ -197,7 +199,7 @@ export function OrderConfirmationPage() {
               </div>
 
               <div className="bg-noir p-5 text-chalk">
-                <h2 className="text-[9px] uppercase tracking-[.24em] text-chalk/40">Need a hand?</h2>
+                <h2 className="text-[9px] uppercase tracking-[.24em] text-chalk/60">Need a hand?</h2>
                 <p className="mt-3 text-[11px] leading-6 text-chalk/55">
                   Quote order {order.id} and we'll sort it out.
                 </p>
@@ -222,7 +224,7 @@ export function OrderConfirmationPage() {
             </Button>
             <Link
               to="/"
-              className="link-underline ml-auto text-[9px] font-medium uppercase tracking-[.2em] text-noir/45 hover:text-noir"
+              className="link-underline ml-auto text-[9px] font-medium uppercase tracking-[.2em] text-noir/55 hover:text-noir"
             >
               Back to home
             </Link>

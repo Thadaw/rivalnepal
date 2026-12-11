@@ -77,7 +77,7 @@ export function AccountPage() {
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Account" }]} />
         <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-black/40">Your account — {user.role === "ADMIN" ? "Admin" : "Member"}</p>
+            <p className="eyebrow text-black/55">Your account — {user.role === "ADMIN" ? "Admin" : "Member"}</p>
             <h1 className="mt-4 text-[clamp(2.8rem,7vw,6rem)] font-bold uppercase leading-[.84]">
               {displayName}
             </h1>
@@ -128,10 +128,10 @@ export function AccountPage() {
             <div className="hidden border border-black/10 bg-white lg:block">
               <div className="border-b border-black/10 p-5">
                 <span className="grid h-14 w-14 place-items-center bg-black text-lg font-bold text-chalk">
-                  {initials || "NX"}
+                  {initials || "RV"}
                 </span>
                 <p className="mt-4 truncate text-[13px] font-semibold uppercase tracking-[.06em]">{displayName}</p>
-                <p className="mt-1 truncate text-[11px] text-black/45">{user.email}</p>
+                <p className="mt-1 truncate text-[11px] text-black/55">{user.email}</p>
               </div>
               <nav className="p-2" aria-label="Account">
                 {sections.map((item) => {
@@ -158,7 +158,7 @@ export function AccountPage() {
                 <button
                   type="button"
                   onClick={signOut}
-                  className="flex w-full items-center gap-3 px-3 py-3 text-left text-[10px] font-medium uppercase tracking-[.14em] text-black/45 transition hover:bg-black/5 hover:text-black"
+                  className="flex w-full items-center gap-3 px-3 py-3 text-left text-[10px] font-medium uppercase tracking-[.14em] text-black/55 transition hover:bg-black/5 hover:text-black"
                 >
                   <LogOut size={15} /> Sign out
                 </button>
@@ -171,12 +171,12 @@ export function AccountPage() {
               <div className="space-y-5">
                 <div className="flex flex-col gap-5 border border-black/10 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
                   <span className="grid h-20 w-20 shrink-0 place-items-center bg-black text-2xl font-bold text-chalk">
-                    {initials || "NX"}
+                    {initials || "RV"}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xl font-bold uppercase tracking-[.04em]">{displayName}</p>
-                      <span className="border border-black/15 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[.18em] text-black/50">
+                      <span className="border border-black/15 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[.18em] text-black/55">
                         {user.role === "ADMIN" ? "Admin" : "Customer"}
                       </span>
                     </div>
@@ -207,9 +207,9 @@ export function AccountPage() {
                     { label: "Member since", value: new Date(user.createdAt).getFullYear().toString(), note: "RIVAL circle" },
                   ].map((stat) => (
                     <div key={stat.label} className="border border-black/10 bg-white p-5">
-                      <p className="eyebrow text-black/35">{stat.label}</p>
+                      <p className="eyebrow text-black/55">{stat.label}</p>
                       <p className="mt-3 text-3xl font-bold">{stat.value}</p>
-                      <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/35">{stat.note}</p>
+                      <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/55">{stat.note}</p>
                     </div>
                   ))}
                 </div>
@@ -220,7 +220,7 @@ export function AccountPage() {
                     <button
                       type="button"
                       onClick={() => setSection("orders")}
-                      className="text-[9px] uppercase tracking-[.16em] text-black/45 underline underline-offset-4 hover:text-black"
+                      className="text-[9px] uppercase tracking-[.16em] text-black/55 underline underline-offset-4 hover:text-black"
                     >
                       View all
                     </button>
@@ -236,7 +236,7 @@ export function AccountPage() {
                         <li key={order.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold uppercase tracking-[.06em]">{order.id}</p>
-                            <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/40">
+                            <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/55">
                               {new Date(order.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
                               {" · "}
                               {order.items.reduce((sum, item) => sum + item.qty, 0)} pcs
@@ -253,8 +253,8 @@ export function AccountPage() {
                     </ul>
                   ) : (
                     <div className="px-5 py-10 text-center">
-                      <Package size={20} className="mx-auto text-black/25" />
-                      <p className="mt-3 text-[11px] uppercase tracking-[.14em] text-black/45">
+                      <Package size={20} className="mx-auto text-black/55" />
+                      <p className="mt-3 text-[11px] uppercase tracking-[.14em] text-black/55">
                         No orders linked to this account yet.
                       </p>
                       <Link
@@ -273,7 +273,7 @@ export function AccountPage() {
               <div className="border border-black/10 bg-white">
                 <div className="border-b border-black/10 px-6 py-5">
                   <h2 className="text-lg font-bold uppercase">Orders</h2>
-                  <p className="mt-1 text-[11px] text-black/45">
+                  <p className="mt-1 text-[11px] text-black/55">
                     Orders placed with {user.email} appear here, newest first.
                   </p>
                 </div>
@@ -290,7 +290,7 @@ export function AccountPage() {
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
                             <p className="text-[11px] font-semibold uppercase tracking-[.06em]">{order.id}</p>
-                            <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/40">
+                            <p className="mt-1 text-[10px] uppercase tracking-[.12em] text-black/55">
                               {new Date(order.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
                             </p>
                           </div>
@@ -306,7 +306,7 @@ export function AccountPage() {
                           ))}
                         </ul>
                         <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3">
-                          <span className="text-[9px] uppercase tracking-[.14em] text-black/40">
+                          <span className="text-[9px] uppercase tracking-[.14em] text-black/55">
                             Cash on delivery
                           </span>
                           <span className="text-[12px] font-semibold">{formatNPR(order.total)}</span>
@@ -316,9 +316,9 @@ export function AccountPage() {
                   </ul>
                 ) : (
                   <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
-                    <Package size={24} className="text-black/25" />
+                    <Package size={24} className="text-black/55" />
                     <p className="mt-4 text-[13px] font-semibold uppercase tracking-[.08em]">No orders yet</p>
-                    <p className="mt-2 max-w-sm text-[11px] leading-5 text-black/45">
+                    <p className="mt-2 max-w-sm text-[11px] leading-5 text-black/55">
                       Check out with {user.email} and the order will show up here automatically.
                     </p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -340,21 +340,21 @@ export function AccountPage() {
                   <div className="flex flex-col justify-between gap-4 border-b border-black/10 pb-5 sm:flex-row sm:items-center">
                     <div>
                       <h2 className="text-lg font-bold uppercase">Delivery details</h2>
-                      <p className="mt-1 text-[11px] text-black/45">
+                      <p className="mt-1 text-[11px] text-black/55">
                         Delivery details are entered at checkout for each order. They aren't stored on your account.
                       </p>
                     </div>
-                    <span className="text-[9px] uppercase tracking-[.14em] text-black/45">Entered at checkout</span>
+                    <span className="text-[9px] uppercase tracking-[.14em] text-black/55">Entered at checkout</span>
                   </div>
                   <div className="py-14 text-center">
-                    <MapPin size={22} className="mx-auto text-black/25" />
+                    <MapPin size={22} className="mx-auto text-black/55" />
                     <p className="mt-3 text-[12px] font-semibold uppercase tracking-[.08em]">Addresses aren't stored.</p>
-                    <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-black/45">
+                    <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-black/55">
                       Enter your delivery details at checkout; they're used to fulfil that order only.
                     </p>
                   </div>
                 </div>
-                <p className="border border-black/10 bg-white p-5 text-[10px] uppercase leading-5 tracking-[.12em] text-black/40">
+                <p className="border border-black/10 bg-white p-5 text-[10px] uppercase leading-5 tracking-[.12em] text-black/55">
                   Cash on delivery is available nationwide. We call to confirm every order before it ships.
                 </p>
               </div>
@@ -364,7 +364,7 @@ export function AccountPage() {
               <div className="space-y-5">
                 <div className="border border-black/10 bg-white p-6 md:p-8">
                   <h2 className="text-lg font-bold uppercase">Account settings</h2>
-                  <p className="mt-1 text-[11px] text-black/45">
+                  <p className="mt-1 text-[11px] text-black/55">
                     Update your display name or change the password used to sign in.
                   </p>
                 </div>
@@ -373,7 +373,7 @@ export function AccountPage() {
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div>
                       <h2 className="text-[11px] font-semibold uppercase tracking-[.18em]">Session</h2>
-                      <p className="mt-1 text-[11px] text-black/45">Sign out of this device. Your bag stays saved.</p>
+                      <p className="mt-1 text-[11px] text-black/55">Sign out of this device. Your bag stays saved.</p>
                     </div>
                     <button
                       type="button"

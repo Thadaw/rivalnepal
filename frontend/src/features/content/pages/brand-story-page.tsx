@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { Newsletter } from "@/features/newsletter/components/newsletter-section";
+import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { useReveal } from "@/shared/hooks/useReveal";
 import { BRAND } from "@/shared/lib/brand";
 
@@ -50,6 +51,10 @@ const chapters = [
 ];
 
 export function BrandStoryPage() {
+  usePageMeta({
+    description:
+      "The story of RIVAL Nepal — a modern streetwear label built on heavyweight fabrics, small-batch drops and a different approach to everyday dressing.",
+  });
   useReveal();
 
   return (
@@ -66,7 +71,7 @@ export function BrandStoryPage() {
             <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Our story" }]} invert />
           </PageContainer>
           <PageContainer className="pb-10 md:pb-14">
-            <p className="eyebrow text-chalk/45">{BRAND.descriptor} — {BRAND.city}</p>
+            <p className="eyebrow text-chalk/60">{BRAND.descriptor} — {BRAND.city}</p>
             <h1 className="mt-5 max-w-5xl text-[clamp(3rem,8.5vw,8rem)] font-bold uppercase leading-[.82]">
               Made for the ones who move different.
             </h1>
@@ -90,7 +95,7 @@ export function BrandStoryPage() {
       <PageContainer className="section-pad">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div data-reveal>
-            <p className="eyebrow text-black/40">The manifesto</p>
+            <p className="eyebrow text-black/55">The manifesto</p>
             <h2 className="mt-4 text-[clamp(2rem,4.2vw,3.6rem)] font-bold uppercase leading-[.9]">
               Cut for movement. Built to outlast the trend cycle.
             </h2>
@@ -114,7 +119,7 @@ export function BrandStoryPage() {
         <div className="mt-12 grid gap-4 md:grid-cols-3 md:mt-16" data-reveal>
           {principles.map((principle) => (
             <div key={principle.number} className="border-t border-black/15 pt-5">
-              <p className="text-[9px] font-semibold uppercase tracking-[.24em] text-black/35">{principle.number}</p>
+              <p className="text-[9px] font-semibold uppercase tracking-[.24em] text-black/55">{principle.number}</p>
               <h3 className="mt-4 text-lg font-bold uppercase">{principle.title}</h3>
               <p className="mt-3 text-[12px] leading-6 text-black/55">{principle.copy}</p>
             </div>
@@ -134,7 +139,7 @@ export function BrandStoryPage() {
           </div>
           <div className="flex items-center px-5 py-16 sm:px-10 md:px-14 lg:px-20">
             <div className="max-w-md">
-              <p className="eyebrow text-black/40">The process</p>
+              <p className="eyebrow text-black/55">The process</p>
               <h2 className="mt-4 text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase leading-[.9]">
                 Nothing that needs explaining.
               </h2>
@@ -149,7 +154,7 @@ export function BrandStoryPage() {
                   ["Production", "Small runs, made in Nepal, no seasonal reprints."],
                 ].map(([term, description]) => (
                   <div key={term} className="grid grid-cols-[90px_1fr] gap-4 py-4">
-                    <dt className="text-[9px] font-semibold uppercase tracking-[.18em] text-black/40">{term}</dt>
+                    <dt className="text-[9px] font-semibold uppercase tracking-[.18em] text-black/55">{term}</dt>
                     <dd className="text-[12px] leading-6 text-black/60">{description}</dd>
                   </div>
                 ))}
@@ -173,12 +178,12 @@ export function BrandStoryPage() {
             </span>
           </div>
           <div data-reveal>
-            <p className="eyebrow text-black/40">The chapters</p>
+            <p className="eyebrow text-black/55">The chapters</p>
             <h2 className="mt-4 text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase leading-[.9]">Still becoming.</h2>
             <div className="mt-8 divide-y divide-black/10 border-t border-black/10">
               {chapters.map((chapter) => (
                 <div key={chapter.year} className="grid grid-cols-[72px_1fr] gap-4 py-6">
-                  <p className="text-[9px] font-semibold uppercase tracking-[.2em] text-black/35">{chapter.year}</p>
+                  <p className="text-[9px] font-semibold uppercase tracking-[.2em] text-black/55">{chapter.year}</p>
                   <div>
                     <h3 className="text-[13px] font-semibold uppercase tracking-[.06em]">{chapter.title}</h3>
                     <p className="mt-2 text-[12px] leading-6 text-black/55">{chapter.copy}</p>
@@ -208,11 +213,11 @@ export function BrandStoryPage() {
 
       <section className="border-y border-black/10 bg-white">
         <PageContainer className="py-16 text-center md:py-24">
-          <p className="eyebrow text-black/35">The line</p>
+          <p className="eyebrow text-black/55">The line</p>
           <blockquote className="mx-auto mt-5 max-w-4xl text-[clamp(1.8rem,4.6vw,4rem)] font-bold uppercase leading-[.9]">
             “No permission required.”
           </blockquote>
-          <p className="mx-auto mt-5 max-w-md text-[12px] leading-6 text-black/50">
+          <p className="mx-auto mt-5 max-w-md text-[12px] leading-6 text-black/55">
             The campaign line that started it all — and the brief for everything we make.
           </p>
         </PageContainer>

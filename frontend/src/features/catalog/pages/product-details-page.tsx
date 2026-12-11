@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, Check, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
-import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, Check, Heart, Minus, Plus, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Button } from "@/shared/components/ui/button";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { ProductCard } from "@/features/catalog/components/product-card";
+import { SizeGuideDialog } from "@/features/catalog/components/size-guide-dialog";
 import { useProduct, useProducts } from "@/features/catalog/hooks/use-products";
+import { useRecordRecentlyViewed } from "@/features/catalog/hooks/use-recently-viewed";
 import { usePageTitle } from "@/shared/hooks/usePageTitle";
+import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { LOW_STOCK_THRESHOLD, stockStatus } from "@/shared/lib/inventory";
+import { deliveryFeeLabel } from "@/shared/lib/shipping";
 import { formatNPR } from "@/shared/lib/utils";
 import { useCartStore } from "@/features/cart/store/cart-store";
+import { useWishlistStore } from "@/features/wishlist/store/wishlist-store";
 import { BRAND } from "@/shared/lib/brand";
 
 export function ProductDetailsPage() {
@@ -18,13 +23,25 @@ export function ProductDetailsPage() {
   const { data: product, isLoading } = useProduct(id);
   const { data: all = [] } = useProducts();
   const addItem = useCartStore((state) => state.addItem);
+  const saved = useWishlistStore((state) => state.items.some((item) => item.id === product?.id));
+  const toggleWishlist = useWishlistStore((state) => state.toggle);
+  const navigate = useNavigate();
 
   usePageTitle(product ? `${product.name} — ${BRAND.name}${BRAND.mark}` : `Product — ${BRAND.name}${BRAND.mark}`);
+  usePageMeta({
+    description: product
+      ? `${product.name} — ${product.category} from ${BRAND.name}. ${product.description}`.slice(0, 158)
+      : undefined,
+    image: product?.image,
+    type: "product",
+  });
+  useRecordRecentlyViewed(product);
 
   const [size, setSize] = useState("");
   const [color, setColor] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   useEffect(() => {
     setSize("");
@@ -32,6 +49,41 @@ export function ProductDetailsPage() {
     setQuantity(1);
     setActiveImage(0);
   }, [id]);
+
+  /* Room for the mobile sticky add-to-bag bar. */
+  useEffect(() => {
+    if (!product) return;
+    document.body.classList.add("has-sticky-atc");
+    return () => document.body.classList.remove("has-sticky-atc");
+  }, [product]);
+
+  /* Product structured data — only from real API fields. */
+  useEffect(() => {
+    if (!product) return;
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      image: product.images ?? [product.image],
+      description: product.description,
+      brand: { "@type": "Brand", name: BRAND.name },
+      category: product.category,
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "NPR",
+        price: product.price,
+        availability:
+          product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        url: `${window.location.origin}/product/${product.id}`,
+      },
+    });
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, [product]);
 
   if (isLoading) {
     return (
@@ -52,11 +104,11 @@ export function ProductDetailsPage() {
   if (!product) {
     return (
       <PageContainer className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-        <p className="eyebrow text-black/40">404 — piece not found</p>
+        <p className="eyebrow text-black/55">404 — piece not found</p>
         <h1 className="mt-4 text-[clamp(2.4rem,6vw,4.4rem)] font-bold uppercase leading-[.88]">
           This one moved on.
         </h1>
-        <p className="mt-4 max-w-sm text-[13px] leading-6 text-black/50">
+        <p className="mt-4 max-w-sm text-[13px] leading-6 text-black/55">
           It may have sold out or been retired from the collection.
         </p>
         <Button asChild className="mt-8">
@@ -83,22 +135,31 @@ export function ProductDetailsPage() {
       : null;
   const related = all.filter((item) => item.category === product.category && item.id !== product.id).slice(0, 4);
 
-  function addToBag() {
+  /** Shared guard for add-to-bag and buy-now: validates colour, size and stock. */
+  function prepareAdd(): boolean {
     if (!color) {
       toast.error("Choose a colour first.");
-      return;
+      return false;
     }
     if (!size) {
       toast.error("Choose a size first.");
-      return;
+      return false;
     }
     const available = selectedStock ?? product!.stock;
     if (available < 1) {
       toast.error("This colour and size is sold out.");
-      return;
+      return false;
     }
     addItem(product!, size, color, Math.min(quantity, available));
-    toast.success(`${product!.name} added to your bag.`);
+    return true;
+  }
+
+  function addToBag() {
+    if (prepareAdd()) toast.success(`${product!.name} added to your bag.`);
+  }
+
+  function buyNow() {
+    if (prepareAdd()) navigate("/checkout");
   }
 
   return (
@@ -115,14 +176,14 @@ export function ProductDetailsPage() {
       </PageContainer>
 
       <PageContainer className="py-8 md:py-12">
-        <div className="grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-14 xl:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 xl:gap-16">
           {/* Gallery */}
           <div className="lg:sticky lg:top-24 lg:self-start">
             <div className="relative overflow-hidden bg-ash">
               <img
                 src={gallery[activeImage] ?? gallery[0]}
                 alt={product.name}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-[4/5] w-full object-cover lg:aspect-auto lg:h-[min(760px,74svh)]"
               />
               {product.badge && (
                 <span className="absolute left-0 top-0 bg-noir px-3 py-2 text-[8px] font-semibold uppercase tracking-[.2em] text-chalk">
@@ -157,7 +218,7 @@ export function ProductDetailsPage() {
           {/* Details */}
           <div className="pt-1 md:pt-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/45">
+              <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/55">
                 {product.category}
                 {product.designName && ` — ${product.designName}`}
               </p>
@@ -175,20 +236,34 @@ export function ProductDetailsPage() {
               </span>
             </div>
 
-            <h1 className="display mt-4 text-[clamp(2.2rem,4.4vw,3.8rem)] font-bold uppercase leading-[.9]">
+            <h1 className="display mt-4 text-[clamp(2rem,3.6vw,3.3rem)] font-bold uppercase leading-[.9]">
               {product.name}
             </h1>
 
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
               <p className="text-[22px] font-semibold tracking-[-.01em]">{formatNPR(product.price)}</p>
               {product.compareAt && (
-                <p className="text-[13px] text-noir/35 line-through">{formatNPR(product.compareAt)}</p>
+                <p className="text-[13px] text-noir/55 line-through">{formatNPR(product.compareAt)}</p>
               )}
               {discount !== null && (
                 <span className="bg-noir px-2 py-1 text-[8px] font-semibold uppercase tracking-[.16em] text-chalk">
                   Save {discount}%
                 </span>
               )}
+              <button
+                type="button"
+                onClick={() => toggleWishlist(product)}
+                aria-pressed={saved}
+                aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+                className={`ml-auto flex items-center gap-2 border px-3 py-2 text-[9px] font-medium uppercase tracking-[.16em] transition ${
+                  saved
+                    ? "border-noir bg-noir text-chalk"
+                    : "border-black/20 text-noir/60 hover:border-noir hover:text-noir"
+                }`}
+              >
+                <Heart size={13} fill={saved ? "currentColor" : "none"} />
+                {saved ? "Saved" : "Save"}
+              </button>
             </div>
 
             <p className="mt-6 max-w-lg text-[13px] leading-7 text-noir/55">{product.description}</p>
@@ -196,7 +271,7 @@ export function ProductDetailsPage() {
             {/* Colour */}
             <div className="mt-8">
               <div className="flex items-baseline justify-between">
-                <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/45">
+                <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/55">
                   Colour {color && <span className="text-noir">— {color}</span>}
                 </p>
               </div>
@@ -230,15 +305,16 @@ export function ProductDetailsPage() {
             {/* Size */}
             <div className="mt-7">
               <div className="flex items-baseline justify-between">
-                <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/45">
+                <p className="text-[9px] font-medium uppercase tracking-[.24em] text-noir/55">
                   Size {size && <span className="text-noir">— {size}</span>}
                 </p>
-                <a
-                  href="#size-guide"
-                  className="link-underline text-[9px] font-medium uppercase tracking-[.16em] text-noir/45 hover:text-noir"
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="link-underline text-[9px] font-medium uppercase tracking-[.16em] text-noir/55 hover:text-noir"
                 >
                   Size guide
-                </a>
+                </button>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {product.sizes.map((option) => {
@@ -258,7 +334,7 @@ export function ProductDetailsPage() {
                           ? "border-noir bg-noir text-chalk"
                           : available
                             ? "border-black/20 bg-transparent hover:border-noir"
-                            : "cursor-not-allowed border-black/10 text-noir/25 line-through"
+                            : "cursor-not-allowed border-black/10 text-noir/55 line-through"
                       }`}
                     >
                       {option}
@@ -266,7 +342,7 @@ export function ProductDetailsPage() {
                   );
                 })}
               </div>
-              <p className="mt-3 text-[11px] leading-5 text-noir/45" aria-live="polite">
+              <p className="mt-3 text-[11px] leading-5 text-noir/55" aria-live="polite">
                 {selectedVariant ? (
                   selectedVariant.stock === 0 ? (
                     <span className="font-semibold text-error">This colour and size is sold out.</span>
@@ -316,11 +392,14 @@ export function ProductDetailsPage() {
               <Button size="lg" className="h-14 flex-1" onClick={addToBag} disabled={soldOut}>
                 <ShoppingBag size={16} /> {soldOut ? "Sold out" : "Add to bag"}
               </Button>
+              <Button size="lg" variant="outline" className="h-14" onClick={buyNow} disabled={soldOut}>
+                Buy now
+              </Button>
             </div>
 
-            <div className="mt-4 grid gap-2 text-[10px] uppercase tracking-[.14em] text-noir/50 sm:grid-cols-2">
+            <div className="mt-4 grid gap-2 text-[10px] uppercase tracking-[.14em] text-noir/55 sm:grid-cols-2">
               <span className="flex items-center gap-2">
-                <Truck size={13} /> Rs 100 local · Rs 200 outside
+                <Truck size={13} /> {deliveryFeeLabel()}
               </span>
               <span className="flex items-center gap-2">
                 <ShieldCheck size={13} /> Cash on delivery
@@ -358,19 +437,26 @@ export function ProductDetailsPage() {
                 </div>
               </details>
 
-              <details id="size-guide" open className="group border-b border-black/10 py-5">
+              <details className="group border-b border-black/10 py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[10px] font-semibold uppercase tracking-[.2em] [&::-webkit-details-marker]:hidden">
                   Size &amp; fit
                   <Plus size={15} className="transition-transform duration-300 group-open:rotate-45" />
                 </summary>
-                <div className="mt-3 text-[12px] leading-6 text-noir/55">
+                <div className="mt-3 text-[12px] leading-6 text-noir/60">
                   <p>
-                    Our tees and hoodies run true to size with a relaxed cut. If you are between sizes and want a
-                    roomier fit, size up. Accessories are one size.
+                    Tees and hoodies are cut oversized with a relaxed fit — size down for a closer silhouette.
+                    Outerwear is true to size with room to layer. Accessories are one size.
                   </p>
                   <p className="mt-2 flex items-center gap-1.5 font-medium text-noir/70">
                     <Check size={13} /> Available sizes: {product.sizes.join(", ")}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setSizeGuideOpen(true)}
+                    className="link-underline mt-3 text-[10px] font-semibold uppercase tracking-[.16em]"
+                  >
+                    Open the size guide
+                  </button>
                 </div>
               </details>
             </div>
@@ -381,7 +467,7 @@ export function ProductDetailsPage() {
           <section className="mt-20 border-t border-black/10 pt-12 md:mt-24 md:pt-16">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <p className="text-[9px] uppercase tracking-[.28em] text-noir/40">Keep looking</p>
+                <p className="text-[9px] uppercase tracking-[.28em] text-noir/55">Keep looking</p>
                 <h2 className="display mt-3 text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-[.9]">
                   More in {product.category}
                 </h2>
@@ -402,6 +488,30 @@ export function ProductDetailsPage() {
           </section>
         )}
       </PageContainer>
+
+      {/* Mobile sticky add-to-bag */}
+      {!soldOut && (
+        <div
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-chalk/95 backdrop-blur lg:hidden"
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="flex items-center gap-3 px-4 py-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[11px] font-medium uppercase tracking-[.06em]">{product.name}</p>
+              <p className="mt-0.5 text-[13px] font-semibold">{formatNPR(product.price)}</p>
+            </div>
+            <button
+              type="button"
+              onClick={addToBag}
+              className="flex h-12 shrink-0 items-center gap-2 bg-noir px-6 text-[10px] font-semibold uppercase tracking-[.18em] text-chalk transition hover:bg-graphite"
+            >
+              <ShoppingBag size={15} /> Add to bag
+            </button>
+          </div>
+        </div>
+      )}
+
+      {sizeGuideOpen && <SizeGuideDialog onClose={() => setSizeGuideOpen(false)} />}
     </div>
   );
 }

@@ -4,10 +4,15 @@ import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { useProducts } from "@/features/catalog/hooks/use-products";
 import { CATEGORIES } from "@/features/catalog/lib/catalog";
+import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { useReveal } from "@/shared/hooks/useReveal";
 
 export function CategoriesPage() {
   const { data = [] } = useProducts();
+  usePageMeta({
+    description:
+      "Four chapters of the RIVAL Nepal wardrobe — graphic tees, hoodies, outerwear and accessories. Explore the collections.",
+  });
   useReveal();
 
   return (
@@ -16,7 +21,7 @@ export function CategoriesPage() {
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Collections" }]} />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="eyebrow text-black/40">Four chapters — one point of view</p>
+            <p className="eyebrow text-black/55">Four chapters — one point of view</p>
             <h1 className="mt-4 text-[clamp(3rem,8vw,7rem)] font-bold uppercase leading-[.82]">Collections</h1>
             <p className="mt-5 max-w-lg text-[13px] leading-7 text-black/55">
               Four ways into the RIVAL wardrobe. Start with a category, then dial in the size and colour on the
@@ -63,7 +68,7 @@ export function CategoriesPage() {
                     </span>
                   </div>
                   <div className="mt-auto pt-16">
-                    <p className="eyebrow text-chalk/50">{category.kicker}</p>
+                    <p className="eyebrow text-chalk/60">{category.kicker}</p>
                     <h2 className="mt-2 text-[clamp(2rem,4vw,3.4rem)] font-bold uppercase leading-[.92]">
                       {category.title}
                     </h2>
@@ -77,9 +82,9 @@ export function CategoriesPage() {
 
         <div className="mt-4 flex flex-col items-start justify-between gap-6 bg-black p-7 text-chalk sm:flex-row sm:items-center md:p-10">
           <div>
-            <p className="eyebrow text-chalk/40">Can't pick one?</p>
+            <p className="eyebrow text-chalk/60">Can't pick one?</p>
             <h2 className="mt-2 text-2xl font-bold uppercase md:text-3xl">See the whole collection.</h2>
-            <p className="mt-2 max-w-md text-[12px] leading-6 text-chalk/50">
+            <p className="mt-2 max-w-md text-[12px] leading-6 text-chalk/60">
               Every piece in the current edit, from heavyweight basics to the outerwear layers built for the night.
             </p>
           </div>
