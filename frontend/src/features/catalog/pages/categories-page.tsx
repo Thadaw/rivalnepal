@@ -3,12 +3,13 @@ import { Link } from "react-router-dom";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { useProducts } from "@/features/catalog/hooks/use-products";
+import { CatalogError } from "@/features/catalog/components/catalog-error";
 import { CATEGORIES } from "@/features/catalog/lib/catalog";
 import { usePageMeta } from "@/shared/hooks/usePageMeta";
 import { useReveal } from "@/shared/hooks/useReveal";
 
 export function CategoriesPage() {
-  const { data = [] } = useProducts();
+  const { data = [], isError, refetch } = useProducts();
   usePageMeta({
     description:
       "Four chapters of the RIVAL Nepal wardrobe — graphic tees, hoodies, outerwear and accessories. Explore the collections.",
@@ -39,6 +40,11 @@ export function CategoriesPage() {
       </PageContainer>
 
       <PageContainer className="section-pad">
+        {isError && (
+          <div className="mb-6">
+            <CatalogError onRetry={refetch} compact />
+          </div>
+        )}
         <div className="grid gap-4 md:grid-cols-2">
           {CATEGORIES.map((category, index) => {
             const count = data.filter((product) => product.category === category.name).length;

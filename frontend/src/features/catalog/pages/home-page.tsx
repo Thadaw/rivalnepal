@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ProductCard } from "@/features/catalog/components/product-card";
+import { CatalogError } from "@/features/catalog/components/catalog-error";
 import { Newsletter } from "@/features/newsletter/components/newsletter-section";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { useProducts } from "@/features/catalog/hooks/use-products";
@@ -96,7 +97,7 @@ function StoryGlobe() {
 }
 
 export function HomePage() {
-  const { data = [], isLoading } = useProducts();
+  const { data = [], isLoading, isError, refetch } = useProducts();
   const recent = useRecentlyViewedStore((state) => state.items).slice(0, 5);
   useReveal();
 
@@ -261,9 +262,19 @@ export function HomePage() {
                     <div className="mt-2 h-2.5 w-1/3 bg-ash" />
                   </div>
                 ))
-              : newDrops.map((product, index) => (
-                  <ProductCard key={product.id} product={product} priority={index < 3} />
-                ))}
+              : isError ? (
+                  <div className="col-span-full">
+                    <CatalogError onRetry={refetch} compact />
+                  </div>
+                ) : newDrops.length === 0 ? (
+                  <p className="col-span-full py-8 text-center text-[12px] text-black/55">
+                    New pieces are on the way. Check back soon.
+                  </p>
+                ) : (
+                  newDrops.map((product, index) => (
+                    <ProductCard key={product.id} product={product} priority={index < 3} />
+                  ))
+                )}
           </div>
         </PageContainer>
       </section>

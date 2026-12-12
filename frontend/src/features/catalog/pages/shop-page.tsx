@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ProductCard } from "@/features/catalog/components/product-card";
+import { CatalogError } from "@/features/catalog/components/catalog-error";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { Button } from "@/shared/components/ui/button";
@@ -192,7 +193,7 @@ function FilterPanel({
 }
 
 export function ShopPage() {
-  const { data = [], isLoading, refetch } = useProducts();
+  const { data = [], isLoading, isError, refetch } = useProducts();
   const [params, setParams] = useSearchParams();
   const [activeSizes, setActiveSizes] = useState<string[]>([]);
   const [price, setPrice] = useState<string | null>(null);
@@ -435,6 +436,10 @@ export function ShopPage() {
                     <div className="mt-2 h-3 w-2/3 bg-ash" />
                   </div>
                 ))}
+              </div>
+            ) : isError ? (
+              <div className="mt-6">
+                <CatalogError onRetry={refetch} />
               </div>
             ) : filtered.length === 0 ? (
               <div className="mt-6 border border-dashed border-black/20 px-6 py-16 text-center">

@@ -48,6 +48,8 @@ model User {
   passwordHash String
   name         String?
   role         Role     @default(CUSTOMER)
+  // Incremented on logout and password change to revoke outstanding session cookies.
+  tokenVersion Int      @default(0)
   createdAt    DateTime @default(now())
 }
 

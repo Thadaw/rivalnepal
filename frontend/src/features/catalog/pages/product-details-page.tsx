@@ -6,6 +6,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Breadcrumbs } from "@/shared/components/layout/Breadcrumbs";
 import { PageContainer } from "@/shared/components/layout/PageContainer";
 import { ProductCard } from "@/features/catalog/components/product-card";
+import { CatalogError } from "@/features/catalog/components/catalog-error";
 import { SizeGuideDialog } from "@/features/catalog/components/size-guide-dialog";
 import { useProduct, useProducts } from "@/features/catalog/hooks/use-products";
 import { useRecordRecentlyViewed } from "@/features/catalog/hooks/use-recently-viewed";
@@ -20,7 +21,7 @@ import { BRAND } from "@/shared/lib/brand";
 
 export function ProductDetailsPage() {
   const { id = "" } = useParams();
-  const { data: product, isLoading } = useProduct(id);
+  const { data: product, isLoading, isError, refetch } = useProduct(id);
   const { data: all = [] } = useProducts();
   const addItem = useCartStore((state) => state.addItem);
   const saved = useWishlistStore((state) => state.items.some((item) => item.id === product?.id));
@@ -97,6 +98,14 @@ export function ProductDetailsPage() {
             <div className="h-24 w-full bg-ash" />
           </div>
         </div>
+      </PageContainer>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PageContainer className="py-16 md:py-20">
+        <CatalogError onRetry={refetch} />
       </PageContainer>
     );
   }

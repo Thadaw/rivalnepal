@@ -1,12 +1,13 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
-import { requireAuth } from "../../shared/middleware";
+import { readToken, requireAuth } from "../../shared/middleware";
 import { loginSchema, passwordSchema, profileSchema, registerSchema } from "./auth.schemas";
 import {
   authenticate,
   clearSession,
   getSessionUser,
   registerUser,
+  revokeSession,
   startSession,
   toUser,
   updateName,
@@ -47,11 +48,14 @@ authRouter.patch("/profile", requireAuth, async (req, res) => {
 
 authRouter.patch("/password", limiter, requireAuth, async (req, res) => {
   const { currentPassword, newPassword } = passwordSchema.parse(req.body);
-  await updatePassword(req.user!.sub, currentPassword, newPassword);
+  const user = await updatePassword(req.user!.sub, currentPassword, newPassword);
+  // Revoke every old cookie (including this one) and issue a fresh session for this device.
+  startSession(res, user);
   res.status(204).end();
 });
 
-authRouter.post("/logout", (_req, res) => {
+authRouter.post("/logout", async (req, res) => {
+  await revokeSession(readToken(req));
   clearSession(res);
   res.status(204).end();
 });

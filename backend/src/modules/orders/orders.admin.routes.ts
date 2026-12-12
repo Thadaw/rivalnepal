@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { statusSchema } from "./orders.schemas";
-import { getAdminOrder, listAdminOrders, setOrderStatus, toAdminOrder } from "./orders.service";
+import { getAdminOrder, listAdminOrders, setOrderStatus, toAdminOrder, toAdminOrderSummary } from "./orders.service";
 
 export const ordersAdminRouter = Router();
 
 ordersAdminRouter.get("/", async (_req, res) => {
-  res.json((await listAdminOrders()).map(toAdminOrder));
+  res.json((await listAdminOrders()).map(toAdminOrderSummary));
 });
 
 ordersAdminRouter.get("/:id", async (req, res) => {

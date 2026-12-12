@@ -25,6 +25,7 @@ export type SessionUser = {
   email: string;
   name: string | null;
   role: "ADMIN" | "CUSTOMER";
+  tokenVersion: number;
   createdAt: Date;
 };
 
@@ -38,13 +39,31 @@ export function toUser(user: SessionUser) {
 }
 
 export function startSession(res: Response, user: SessionUser) {
-  const token = jwt.sign({ sub: user.id, role: user.role }, config.JWT_SECRET, { expiresIn: "7d" });
+  const token = jwt.sign({ sub: user.id, role: user.role, ver: user.tokenVersion }, config.JWT_SECRET, {
+    expiresIn: "7d",
+    algorithm: "HS256",
+  });
   res.cookie("token", token, { ...COOKIE, maxAge: 7 * 24 * 60 * 60 * 1000 });
   return toUser(user);
 }
 
 export function clearSession(res: Response) {
   res.clearCookie("token", COOKIE);
+}
+
+/**
+ * Bumps the user's token version so every cookie issued before this point is rejected.
+ * Best-effort: an invalid or expired token has nothing left to revoke.
+ */
+export async function revokeSession(token: string | undefined) {
+  if (!token) return;
+  try {
+    const payload = jwt.verify(token, config.JWT_SECRET, { algorithms: ["HS256"] }) as { sub?: string };
+    if (!payload.sub) return;
+    await prisma.user.updateMany({ where: { id: payload.sub }, data: { tokenVersion: { increment: 1 } } });
+  } catch {
+    // Already invalid; nothing to revoke.
+  }
 }
 
 export async function registerUser(email: string, password: string) {
@@ -80,8 +99,8 @@ export async function updatePassword(userId: string, currentPassword: string, ne
   const user = await getSessionUser(userId);
   const ok = await bcrypt.compare(currentPassword, user.passwordHash);
   if (!ok) throw new AppError(401, "Current password is incorrect");
-  await prisma.user.update({
+  return prisma.user.update({
     where: { id: user.id },
-    data: { passwordHash: await bcrypt.hash(newPassword, 10) },
+    data: { passwordHash: await bcrypt.hash(newPassword, 10), tokenVersion: { increment: 1 } },
   });
 }

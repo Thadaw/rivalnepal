@@ -130,7 +130,19 @@ export async function setOrderStatus(id: string, to: OrderStatus) {
 }
 
 export async function listAdminOrders() {
-  return prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: "desc" }, take: 500 });
+  // Never ship the base64 payment screenshots in the list (they are large). Fetch only
+  // which orders have one, so the UI can show a "view proof" hint and load it on demand.
+  const [orders, proofs] = await Promise.all([
+    prisma.order.findMany({
+      omit: { paymentImage: true },
+      include: { items: true },
+      orderBy: { createdAt: "desc" },
+      take: 500,
+    }),
+    prisma.order.findMany({ where: { paymentImage: { not: null } }, select: { id: true } }),
+  ]);
+  const withProof = new Set(proofs.map((p) => p.id));
+  return orders.map((o) => ({ ...o, paymentProof: withProof.has(o.id) }));
 }
 
 export async function getAdminOrder(id: string) {
@@ -139,7 +151,28 @@ export async function getAdminOrder(id: string) {
   return order;
 }
 
-export const toAdminOrder = (o: Order & { items: OrderItem[] }) => ({
+type AdminOrderBase = Pick<
+  Order,
+  | "id"
+  | "customerName"
+  | "phone"
+  | "email"
+  | "district"
+  | "city"
+  | "address"
+  | "landmark"
+  | "note"
+  | "deliveryArea"
+  | "payment"
+  | "subtotal"
+  | "shipping"
+  | "total"
+  | "status"
+  | "createdAt"
+  | "stockDeducted"
+> & { items: OrderItem[] };
+
+const adminOrderBase = (o: AdminOrderBase) => ({
   id: o.id,
   customer: o.customerName,
   phone: o.phone,
@@ -151,7 +184,6 @@ export const toAdminOrder = (o: Order & { items: OrderItem[] }) => ({
   note: o.note,
   deliveryArea: o.deliveryArea,
   payment: o.payment,
-  paymentImage: o.paymentImage,
   subtotal: o.subtotal,
   shipping: o.shipping,
   total: o.total,
@@ -166,6 +198,18 @@ export const toAdminOrder = (o: Order & { items: OrderItem[] }) => ({
     qty: i.qty,
     price: i.price,
   })),
+});
+
+// Detail view: includes the payment screenshot (single record, loaded on demand).
+export const toAdminOrder = (o: Order & { items: OrderItem[] }) => ({
+  ...adminOrderBase(o),
+  paymentImage: o.paymentImage,
+});
+
+// List view: screenshot replaced by a boolean to avoid a multi-megabyte payload.
+export const toAdminOrderSummary = (o: Omit<Order, "paymentImage"> & { items: OrderItem[]; paymentProof: boolean }) => ({
+  ...adminOrderBase(o),
+  paymentProof: o.paymentProof,
 });
 
 export const toCustomerOrder = (o: Order & { items: OrderItem[] }) => ({
